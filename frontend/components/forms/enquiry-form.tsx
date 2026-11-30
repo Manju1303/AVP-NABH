@@ -220,6 +220,12 @@ export function EnquiryForm({
                 {d.title}
               </option>
             ))}
+            <option value="Full NABH / Pre-NABH / SHCO / QCI Accreditation">Full NABH / Pre-NABH / SHCO / QCI Accreditation</option>
+            <option value="TPA & Insurance Company Empanelment">TPA &amp; Insurance Company Empanelment</option>
+            <option value="GIC & GIPSA Panel Empanelment">GIC &amp; GIPSA Panel Empanelment</option>
+            <option value="ROHINI Registration">ROHINI Registration</option>
+            <option value="Ayushman Bharat (AB-PMJAY) / CMCHIS Empanelment">Ayushman Bharat (AB-PMJAY) / CMCHIS Empanelment</option>
+            <option value="CGHS / ECHS / ESIC / DGHS Empanelment">CGHS / ECHS / ESIC / DGHS Empanelment</option>
             <option value="Hospital Software / HMS / ERP">Hospital Software / HMS / ERP</option>
             <option value="Custom Healthcare Software / AI">Custom Healthcare Software / AI</option>
             <option value="NABH Readiness Assessment Follow-up">NABH Readiness Assessment Follow-up</option>

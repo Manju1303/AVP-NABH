@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { EIGHT_DIVISIONS } from "@/lib/site-data";
+import { EIGHT_DIVISIONS, EMPANELMENT_DIRECTORY } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Our Services — Eight Business Divisions",
@@ -62,6 +62,64 @@ export default function ServicesPage() {
               </div>
             </Card>
           ))}
+        </div>
+
+        <div className="container-corporate mt-12 space-y-6">
+          <Card className="p-7">
+            <h2 className="font-heading text-2xl font-bold text-navy-700">
+              Complete Accreditation, Empanelment &amp; Scheme Support Directory
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              End-to-end documentation, gap analysis, and coordination support across quality programmes,
+              government schemes, insurers, and TPAs:
+            </p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-teal-700">
+                  Accreditation &amp; Quality Programmes
+                </h3>
+                <ul className="mt-3 space-y-1.5 text-sm text-ink">
+                  {EMPANELMENT_DIRECTORY.accreditationServices.map((s) => (
+                    <li key={s}>• {s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-teal-700">
+                  ROHINI &amp; Government Healthcare Schemes
+                </h3>
+                <ul className="mt-3 space-y-1.5 text-sm text-ink">
+                  {EMPANELMENT_DIRECTORY.governmentSchemesAndRegistrations.map((s) => (
+                    <li key={s}>• {s}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-teal-700">
+                  Insurance Companies &amp; GIPSA / GIC Panels
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {EMPANELMENT_DIRECTORY.insurersAndPanels.map((ins) => (
+                    <span key={ins} className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-ink">
+                      {ins}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h3 className="text-sm font-bold uppercase tracking-wider text-teal-700">
+                  Third Party Administrators (TPAs)
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {EMPANELMENT_DIRECTORY.tpas.map((tpa) => (
+                    <span key={tpa} className="rounded-md border border-teal-200 bg-teal-50/70 px-2.5 py-1 text-xs font-medium text-teal-800">
+                      {tpa}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Card>
         </div>
       </section>
     </div>
