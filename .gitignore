@@ -5,9 +5,11 @@ __pycache__/
 *.pyc
 .pytest_cache/
 
-# Next.js
+# Next.js & TypeScript build outputs
 .next/
 out/
+tsconfig.tsbuildinfo
+next-env.d.ts
 
 # Environment & Local Databases
 .env
@@ -17,6 +19,7 @@ out/
 *.sqlite
 *.sqlite3
 uploads/
+private_uploads/
 
 # Logs & OS
 *.log
