@@ -16,7 +16,6 @@ import {
   GraduationCap,
   Signpost,
   CalendarCheck,
-  UserCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useApp } from "@/components/providers/app-provider";
@@ -41,18 +40,9 @@ const IT_LINKS = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const { user, settings } = useApp();
+  const { settings } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<"services" | "it" | null>(null);
-
-  const portalHref =
-    user?.role === "SUPER_ADMIN" || user?.role === "BUSINESS_ADMIN" || user?.role === "CONTENT_EDITOR"
-      ? "/admin"
-      : user?.role === "DOCTOR"
-      ? "/portal/doctor"
-      : user?.role === "PATIENT"
-      ? "/portal/patient"
-      : "/login";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-md">
@@ -210,13 +200,6 @@ export function Navbar() {
         {/* Actions */}
         <div className="hidden items-center gap-2.5 lg:flex">
           <Link
-            href={portalHref}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-navy-700 transition hover:border-teal-500 hover:text-teal-600"
-          >
-            <UserCircle className="h-4 w-4" />
-            {user ? user.full_name.split(" ")[0] : "Portal Login"}
-          </Link>
-          <Link
             href="/book-consultation"
             className="inline-flex items-center gap-2 rounded-lg bg-teal-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-600"
           >
@@ -282,13 +265,6 @@ export function Navbar() {
               Contact
             </Link>
             <div className="mt-4 flex flex-col gap-2 border-t border-border pt-3">
-              <Link
-                href={portalHref}
-                onClick={() => setMobileOpen(false)}
-                className="w-full rounded-lg border border-border px-4 py-2.5 text-center text-sm font-semibold text-navy-700"
-              >
-                {user ? `Account (${user.full_name})` : "Portal Login"}
-              </Link>
               <Link
                 href="/book-consultation"
                 onClick={() => setMobileOpen(false)}

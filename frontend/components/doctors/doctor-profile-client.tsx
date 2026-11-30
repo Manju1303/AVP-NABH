@@ -73,7 +73,7 @@ export function DoctorProfileClient() {
                 </div>
 
                 <Link
-                  href={`/portal/patient?doctorId=${doctor.id}`}
+                  href="/book-consultation"
                   className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-600"
                 >
                   <CalendarCheck className="h-4 w-4" />

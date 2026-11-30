@@ -31,10 +31,8 @@ export default function LoginPage() {
       setSession(res.user, res.access_token);
       if (["SUPER_ADMIN", "BUSINESS_ADMIN", "CONTENT_EDITOR"].includes(res.user.role)) {
         router.push("/admin");
-      } else if (res.user.role === "DOCTOR") {
-        router.push("/portal/doctor");
       } else {
-        router.push("/portal/patient");
+        router.push("/");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Invalid login credentials.");

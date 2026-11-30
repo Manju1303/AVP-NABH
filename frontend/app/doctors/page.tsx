@@ -93,21 +93,21 @@ function DoctorsDirectoryContent() {
               </h2>
               <p className="mx-auto mt-2 max-w-xl text-sm text-ink-muted">
                 Specialist onboarding requires credential &amp; medical registration verification
-                before public listing. Doctors can register via the Doctor Portal for admin review,
-                or patients can submit a request via the Patient Portal.
+                before public listing. Please contact our clinical coordination desk or book a
+                consultation to request specialist matching.
               </p>
               <div className="mt-5 flex flex-wrap justify-center gap-3">
                 <Link
-                  href="/portal/doctor"
+                  href="/book-consultation"
                   className="rounded-xl bg-navy-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
                 >
-                  Doctor Registration Portal
+                  Book Consultation
                 </Link>
                 <Link
-                  href="/portal/patient"
+                  href="/contact"
                   className="rounded-xl border border-border bg-white px-4 py-2.5 text-sm font-semibold text-navy-700 hover:border-teal-500"
                 >
-                  Patient Portal
+                  Contact Clinical Desk
                 </Link>
               </div>
             </Card>

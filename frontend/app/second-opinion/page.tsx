@@ -38,16 +38,10 @@ export default function SecondOpinionPage() {
               Find a Specialist <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/portal/patient"
+              href="/book-consultation"
               className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
             >
-              Patient Portal
-            </Link>
-            <Link
-              href="/portal/doctor"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
-            >
-              Doctor Onboarding &amp; Portal
+              Request Consultation
             </Link>
           </div>
         </div>

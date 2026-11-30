@@ -38,7 +38,7 @@ export default function RegisterPage() {
         }),
       });
       setSession(res.user, res.access_token);
-      router.push(accountType === "DOCTOR" ? "/portal/doctor" : "/portal/patient");
+      router.push("/");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Registration failed.");
     } finally {
