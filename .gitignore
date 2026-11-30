@@ -1,0 +1,24 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Next.js
+.next/
+out/
+
+# Environment & Local Databases
+.env
+.env.local
+.env*.local
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
