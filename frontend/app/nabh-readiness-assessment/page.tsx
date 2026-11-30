@@ -168,15 +168,15 @@ export default function NabhReadinessAssessmentPage() {
         ]}
       />
 
-      <section className="bg-navy-800 py-12 text-white">
+      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-12">
         <div className="container-corporate max-w-4xl">
-          <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+          <Badge variant="teal">
             Interactive Quality Self-Assessment
           </Badge>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+          <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
             NABH Readiness Self-Assessment &amp; Gap Analysis
           </h1>
-          <p className="mt-2 text-sm text-slate-200 sm:text-base">
+          <p className="mt-2 text-sm text-ink-muted sm:text-base">
             Evaluate your hospital&apos;s preliminary readiness across applicable standards and
             download a structured gap-analysis PDF report.
           </p>
@@ -442,10 +442,10 @@ export default function NabhReadinessAssessmentPage() {
                       {report.programme_name} · Version {report.template_version}
                     </p>
                   </div>
-                  <div className="rounded-2xl bg-navy-700 px-6 py-4 text-center text-white">
-                    <p className="text-xs uppercase tracking-wider text-gold-300">Preliminary Score</p>
-                    <p className="font-heading text-3xl font-extrabold">{report.overall_score}%</p>
-                    <p className="text-xs text-teal-300">{report.readiness_band}</p>
+                  <div className="rounded-2xl border border-teal-200 bg-teal-50 px-6 py-4 text-center">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-teal-700">Preliminary Score</p>
+                    <p className="font-heading text-3xl font-extrabold text-navy-800">{report.overall_score}%</p>
+                    <p className="text-xs font-medium text-teal-700">{report.readiness_band}</p>
                   </div>
                 </div>
 

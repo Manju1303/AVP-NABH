@@ -21,15 +21,15 @@ export default function HospitalSoftwarePage() {
           { label: "Hospital Software" },
         ]}
       />
-      <section className="bg-navy-800 py-14 text-white">
+      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14">
         <div className="container-corporate max-w-4xl">
-          <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+          <Badge variant="teal">
             HMS · ERP · Billing · EMR
           </Badge>
-          <h1 className="mt-4 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+          <h1 className="mt-4 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
             Hospital Software, HMS &amp; ERP Solutions
           </h1>
-          <p className="mt-3 text-base text-slate-200">
+          <p className="mt-3 text-base text-ink-muted">
             Unify OPD/IPD registration, appointment queues, billing, pharmacy, diagnostic workflows,
             and NABH-aligned clinical documentation.
           </p>

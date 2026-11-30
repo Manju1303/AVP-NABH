@@ -20,28 +20,28 @@ export function LocationTemplate({ config }: { config: LocationPageConfig }) {
         ]}
       />
 
-      <section className="bg-navy-800 py-16 text-white">
+      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14 sm:py-16">
         <div className="container-corporate max-w-4xl">
-          <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+          <Badge variant="teal">
             <MapPin className="h-3.5 w-3.5" />
             {config.region}
           </Badge>
-          <h1 className="mt-4 font-heading text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">
+          <h1 className="mt-4 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl lg:text-5xl">
             {config.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-slate-200 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
             {config.heroSummary}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link
               href="/nabh-readiness-assessment"
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
             >
               Start NABH Readiness Self-Assessment <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/book-consultation"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 shadow-sm hover:border-teal-500 hover:text-teal-700"
             >
               Book Consultation
             </Link>

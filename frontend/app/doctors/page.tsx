@@ -40,15 +40,15 @@ function DoctorsDirectoryContent() {
         ]}
       />
 
-      <section className="bg-navy-800 py-14 text-white">
+      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14">
         <div className="container-corporate">
-          <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+          <Badge variant="teal">
             Verified Specialist Directory
           </Badge>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+          <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
             Find a Verified Medical Specialist
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-200 sm:text-base">
+          <p className="mt-2 max-w-2xl text-sm text-ink-muted sm:text-base">
             Only registered medical practitioners verified by AVP DigiCare administrators appear in
             this public directory.
           </p>

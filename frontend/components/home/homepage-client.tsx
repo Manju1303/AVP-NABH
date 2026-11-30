@@ -72,132 +72,122 @@ export function HomepageClient() {
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-navy-800 text-white">
+      <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-25"
-          style={{ backgroundImage: `url('${basePath}/images/hero-healthcare.jpg')` }}
+          className="pointer-events-none absolute -right-28 -top-28 h-96 w-96 rounded-full bg-teal-100/60 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-r from-navy-900/95 via-navy-800/90 to-navy-700/75"
+          className="pointer-events-none absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-sky-100/60 blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="container-corporate relative z-10 py-20 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div className="container-corporate relative z-10 py-14 lg:py-22">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-7"
+              className="lg:col-span-6"
             >
-              <Badge variant="gold" className="mb-5 border-gold-400/40 bg-gold-400/15 text-gold-200">
+              <Badge variant="teal" className="mb-4">
                 AVP DigiCare Consulting Services · Tamil Nadu &amp; India
               </Badge>
-              <h1 className="font-heading text-3xl font-extrabold leading-tight text-white sm:text-5xl lg:text-[3.25rem]">
+              <h1 className="font-heading text-3xl font-extrabold leading-tight text-navy-800 sm:text-5xl lg:text-[3.1rem]">
                 Building Better Healthcare. Strengthening Hospital Excellence.
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 Professional healthcare consulting, NABH accreditation guidance, hospital technology
                 solutions and specialist medical expertise for better healthcare delivery.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/book-consultation"
-                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-teal-500 px-6 text-sm font-semibold text-white shadow-md transition hover:bg-teal-400"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-teal-600 px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700"
                 >
                   <CalendarCheck className="h-4 w-4" />
                   Book a Consultation
                 </Link>
                 <Link
                   href="/services"
-                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/20"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-white px-6 text-sm font-semibold text-navy-700 shadow-sm transition hover:border-teal-500 hover:text-teal-700"
                 >
                   Explore Our Services
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+              <div className="mt-9 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-3">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                     8 Integrated Divisions
                   </p>
-                  <p className="mt-1 text-sm text-slate-200">Quality, Operations &amp; HealthTech</p>
+                  <p className="mt-1 text-sm text-ink-muted">Quality, Operations &amp; HealthTech</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                     Self-Assessment Tool
                   </p>
-                  <p className="mt-1 text-sm text-slate-200">Interactive NABH Gap Review</p>
+                  <p className="mt-1 text-sm text-ink-muted">Interactive NABH Gap Review</p>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-gold-300">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-700">
                     Governance First
                   </p>
-                  <p className="mt-1 text-sm text-slate-200">DPDP &amp; Clinical Safeguards</p>
+                  <p className="mt-1 text-sm text-ink-muted">DPDP &amp; Clinical Safeguards</p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Interactive Highlight Card */}
+            {/* Right Bright Visual + Quick Navigation Cards */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-5"
+              transition={{ duration: 0.5, delay: 0.08 }}
+              className="space-y-4 lg:col-span-6"
             >
-              <div className="rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-                <p className="text-xs font-semibold uppercase tracking-wider text-teal-300">
-                  Healthcare Excellence. Technology. Better Patient Care.
-                </p>
-                <h2 className="mt-2 font-heading text-xl font-bold text-white">
-                  Where Can We Help Your Institution Today?
-                </h2>
-                <div className="mt-5 space-y-3">
-                  <Link
-                    href="/nabh-readiness-assessment"
-                    className="flex items-center justify-between rounded-xl bg-white p-4 text-navy-700 transition hover:bg-teal-50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <ClipboardCheck className="h-5 w-5 text-teal-600" />
-                      <div>
-                        <p className="text-sm font-bold">NABH Readiness Assessment</p>
-                        <p className="text-xs text-ink-muted">Preliminary gap check &amp; PDF report</p>
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-teal-600" />
-                  </Link>
+              <div className="overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-card">
+                <img
+                  src={`${basePath}/images/hero-healthcare.jpg`}
+                  alt="Healthcare executives and physicians in a modern hospital environment"
+                  className="h-56 w-full rounded-xl object-cover sm:h-64"
+                />
+              </div>
 
-                  <Link
-                    href="/it-solutions"
-                    className="flex items-center justify-between rounded-xl bg-white/95 p-4 text-navy-700 transition hover:bg-teal-50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Cpu className="h-5 w-5 text-teal-600" />
-                      <div>
-                        <p className="text-sm font-bold">Hospital Software &amp; IT Solutions</p>
-                        <p className="text-xs text-ink-muted">HMS, ERP, EMR, AI workflows &amp; Cloud</p>
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-teal-600" />
-                  </Link>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <Link
+                  href="/nabh-readiness-assessment"
+                  className="group rounded-xl border border-border bg-white p-4 shadow-sm transition hover:border-teal-400 hover:shadow-card-hover"
+                >
+                  <ClipboardCheck className="h-5 w-5 text-teal-600" />
+                  <p className="mt-2 text-sm font-bold text-navy-800 group-hover:text-teal-700">
+                    NABH Self-Check
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-muted">Preliminary gap report</p>
+                </Link>
 
-                  <Link
-                    href="/second-opinion"
-                    className="flex items-center justify-between rounded-xl bg-white/95 p-4 text-navy-700 transition hover:bg-teal-50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <Stethoscope className="h-5 w-5 text-teal-600" />
-                      <div>
-                        <p className="text-sm font-bold">Specialist Second Opinion</p>
-                        <p className="text-xs text-ink-muted">Verified clinicians &amp; secure report review</p>
-                      </div>
-                    </div>
-                    <ArrowRight className="h-4 w-4 text-teal-600" />
-                  </Link>
-                </div>
+                <Link
+                  href="/insurance-empanelment"
+                  className="group rounded-xl border border-border bg-white p-4 shadow-sm transition hover:border-teal-400 hover:shadow-card-hover"
+                >
+                  <FileCheck2 className="h-5 w-5 text-teal-600" />
+                  <p className="mt-2 text-sm font-bold text-navy-800 group-hover:text-teal-700">
+                    TPA &amp; Insurance
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-muted">ROHINI, GIPSA &amp; schemes</p>
+                </Link>
+
+                <Link
+                  href="/it-solutions"
+                  className="group rounded-xl border border-border bg-white p-4 shadow-sm transition hover:border-teal-400 hover:shadow-card-hover"
+                >
+                  <Cpu className="h-5 w-5 text-teal-600" />
+                  <p className="mt-2 text-sm font-bold text-navy-800 group-hover:text-teal-700">
+                    Hospital IT &amp; HMS
+                  </p>
+                  <p className="mt-0.5 text-xs text-ink-muted">Software &amp; automation</p>
+                </Link>
               </div>
             </motion.div>
           </div>
@@ -381,17 +371,15 @@ export function HomepageClient() {
       </section>
 
       {/* 5. IT SOLUTIONS SPOTLIGHT */}
-      <section className="bg-navy-700 py-16 text-white lg:py-24">
+      <section className="border-y border-border bg-gradient-to-br from-sky-50/70 via-white to-teal-50/70 py-16 lg:py-24">
         <div className="container-corporate">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
-                Division 05 Spotlight
-              </Badge>
-              <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
+              <Badge variant="teal">Division 05 Spotlight</Badge>
+              <h2 className="mt-3 font-heading text-3xl font-bold text-navy-800 sm:text-4xl">
                 Healthcare IT Solutions, HMS &amp; Workflow Automation
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-200">
+              <p className="mt-4 text-base leading-relaxed text-ink-muted">
                 Modern hospitals require software designed around real clinical and administrative
                 workflows. We architect and integrate Hospital Management Systems (HMS), Hospital ERP,
                 EMR/EHR connectors, analytics dashboards, and secure cloud infrastructure.
@@ -422,17 +410,17 @@ export function HomepageClient() {
                   <Link
                     key={box.title}
                     href={box.href}
-                    className="rounded-xl border border-white/15 bg-white/10 p-4 transition hover:bg-white/15"
+                    className="rounded-xl border border-border bg-white p-4 shadow-sm transition hover:border-teal-400 hover:shadow-card-hover"
                   >
-                    <h3 className="font-heading text-sm font-bold text-white">{box.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-300">{box.desc}</p>
+                    <h3 className="font-heading text-sm font-bold text-navy-800">{box.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-muted">{box.desc}</p>
                   </Link>
                 ))}
               </div>
               <div className="mt-7">
                 <Link
                   href="/it-solutions"
-                  className="inline-flex items-center gap-2 rounded-xl bg-teal-500 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white hover:bg-teal-700"
                 >
                   Explore Healthcare IT Solutions <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -440,11 +428,11 @@ export function HomepageClient() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+              <div className="overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-card">
                 <img
                   src={`${basePath}/images/healthcare-tech.jpg`}
                   alt="Healthcare IT analytics and telemedicine workstation"
-                  className="h-[340px] w-full object-cover sm:h-[400px]"
+                  className="h-[340px] w-full rounded-xl object-cover sm:h-[400px]"
                 />
               </div>
             </div>
@@ -761,30 +749,28 @@ export function HomepageClient() {
       </section>
 
       {/* 14. CONSULTATION ENQUIRY SECTION */}
-      <section className="bg-navy-800 py-16 text-white lg:py-24">
+      <section className="border-t border-border bg-gradient-to-br from-teal-50/80 via-surface to-sky-50/60 py-16 lg:py-24">
         <div className="container-corporate">
           <div className="grid items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
-                Connect With Us
-              </Badge>
-              <h2 className="mt-3 font-heading text-3xl font-bold text-white sm:text-4xl">
+              <Badge variant="teal">Connect With Us</Badge>
+              <h2 className="mt-3 font-heading text-3xl font-bold text-navy-800 sm:text-4xl">
                 Request a Hospital Consulting or HealthTech Assessment
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-ink-muted">
                 Share your hospital&apos;s priorities—whether NABH preparation, operational workflow
-                improvement, insurance desk setup, or HMS/software development—and our team will
-                schedule an initial discovery call.
+                improvement, insurance &amp; TPA empanelment, or HMS/software development—and our
+                team will schedule an initial discovery call.
               </p>
-              <div className="mt-6 space-y-3 rounded-2xl border border-white/15 bg-white/5 p-5 text-sm text-slate-200">
+              <div className="mt-6 space-y-3 rounded-2xl border border-border bg-white p-5 text-sm text-ink-muted shadow-sm">
                 <p>
-                  <strong className="text-white">Office Location:</strong> Kavindapadi, Bhavani
+                  <strong className="text-navy-800">Office Location:</strong> Kavindapadi, Bhavani
                   Taluk, Erode District, Tamil Nadu, India
                 </p>
                 <p>
-                  <strong className="text-white">Email:</strong> avpdigicare@gmail.com
+                  <strong className="text-navy-800">Email:</strong> avpdigicare@gmail.com
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-ink-subtle">
                   All enquiries are encrypted in transit and logged with explicit consent under our
                   Privacy Policy.
                 </p>

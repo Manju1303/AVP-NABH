@@ -14,15 +14,15 @@ export default function BookConsultationPage() {
   return (
     <div>
       <Breadcrumbs items={[{ label: "Book Consultation" }]} />
-      <section className="bg-navy-800 py-14 text-white">
+      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14">
         <div className="container-corporate max-w-4xl">
-          <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+          <Badge variant="teal">
             Schedule Discovery Session
           </Badge>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold text-white sm:text-4xl">
+          <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
             Book a Consultation With AVP DigiCare
           </h1>
-          <p className="mt-3 text-sm text-slate-200 sm:text-base">
+          <p className="mt-3 text-sm text-ink-muted sm:text-base">
             Select your service division, preferred date, and time slot. Requests are tracked from
             NEW through CONFIRMED and COMPLETED inside our operations console.
           </p>

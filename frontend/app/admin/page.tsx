@@ -326,12 +326,12 @@ export default function AdminDashboardPage() {
   return (
     <section className="bg-surface py-8">
       <div className="container-corporate space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-navy-800 p-6 text-white">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-white p-6 shadow-sm">
           <div>
-            <Badge variant="gold" className="border-gold-400/40 bg-gold-400/15 text-gold-200">
+            <Badge variant="teal">
               Role: {user.role}
             </Badge>
-            <h1 className="mt-2 font-heading text-2xl font-bold text-white">
+            <h1 className="mt-2 font-heading text-2xl font-bold text-navy-800">
               AVP DigiCare Operations &amp; Governance Console
             </h1>
           </div>
@@ -358,11 +358,10 @@ export default function AdminDashboardPage() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id)}
-              className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                tab === t.id
+              className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${tab === t.id
                   ? "bg-navy-700 text-white shadow-sm"
                   : "border border-border bg-white text-ink hover:border-teal-500"
-              }`}
+                }`}
             >
               {t.label}
             </button>

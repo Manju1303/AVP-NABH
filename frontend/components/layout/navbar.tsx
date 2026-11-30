@@ -49,22 +49,22 @@ export function Navbar() {
       <div className="container-corporate flex h-20 items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 focus:outline-none">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-700 text-white shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-teal-200 bg-teal-50 text-teal-700 shadow-sm">
             <svg viewBox="0 0 36 36" className="h-7 w-7" fill="none" aria-hidden="true">
               <path
                 d="M18 3L6 8.5V17.5C6 25.1 11.1 31.8 18 33.5C24.9 31.8 30 25.1 30 17.5V8.5L18 3Z"
-                stroke="#D5AD67"
+                stroke="#0F766E"
                 strokeWidth="2.2"
-                fill="#102B46"
+                fill="#FFFFFF"
               />
-              <path d="M18 11V23M12 17H24" stroke="#168C9A" strokeWidth="2.8" strokeLinecap="round" />
+              <path d="M18 11V23M12 17H24" stroke="#0D9488" strokeWidth="2.8" strokeLinecap="round" />
             </svg>
           </div>
           <div className="leading-tight">
-            <span className="block font-heading text-lg font-bold tracking-tight text-navy-700">
+            <span className="block font-heading text-lg font-bold tracking-tight text-navy-800">
               {settings.brand_name}
             </span>
-            <span className="block text-[11px] font-medium uppercase tracking-wider text-teal-600">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-teal-600">
               Consulting Services
             </span>
           </div>
