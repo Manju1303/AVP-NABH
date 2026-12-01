@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, Linkedin, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
+import { LeadershipCard } from "@/components/sections/leadership-card";
 import { LEADERSHIP_TEAM } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -96,45 +97,13 @@ export default function AboutUsPage() {
           <div className="max-w-2xl">
             <h2 className="font-heading text-3xl font-bold text-navy-700">Leadership</h2>
             <p className="mt-2 text-sm text-ink-muted sm:text-base">
-              Experienced hospital quality, administration, and healthcare coordination leadership.
+              Experienced hospital quality, administration, healthcare coordination, and technology leadership.
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
+          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {LEADERSHIP_TEAM.map((leader) => (
-              <div key={leader.name} className="rounded-2xl border border-border bg-white p-7 shadow-card">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-700 font-heading text-sm font-bold text-gold-300">
-                      {leader.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-xl font-bold text-navy-700">{leader.name}</h3>
-                      <p className="text-sm font-semibold text-teal-600">{leader.role}</p>
-                    </div>
-                  </div>
-                  {leader.linkedinUrl && (
-                    <a
-                      href={leader.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-navy-700 hover:border-teal-500"
-                    >
-                      <Linkedin className="h-3.5 w-3.5 text-teal-600" />
-                      LinkedIn
-                    </a>
-                  )}
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-ink-muted">{leader.focus}</p>
-                <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-ink">
-                  {leader.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <LeadershipCard key={leader.name} leader={leader} />
             ))}
           </div>
 

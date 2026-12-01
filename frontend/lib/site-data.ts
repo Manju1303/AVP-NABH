@@ -308,6 +308,21 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
       "Staff training and continuous process improvement leadership",
     ],
   },
+  {
+    initials: "MK",
+    name: "Manjunath K",
+    role: "Head — IT Solutions & Healthcare Technology · AI Engineer & Agentic Coder",
+    focus:
+      "Leads AVP DigiCare's healthcare technology division, architecting hospital software systems, web and mobile platforms, AI workflow automation, and cloud infrastructure.",
+    highlights: [
+      "Hospital Management Systems (HMS), ERP, and EMR/EHR workflow engineering",
+      "AI-powered automation, healthcare chatbots, and agentic software systems",
+      "Custom web/mobile development, data analytics, and cloud infrastructure",
+    ],
+    email: "manjunathmanjunath5282@gmail.com",
+    portfolioUrl: "https://manju1303.github.io/Portfolio/",
+    linkedinUrl: "https://www.linkedin.com/in/manjunathkrishnamoorthy",
+  },
 ];
 
 export const WHY_AVP_DIFFERENTIATORS = [

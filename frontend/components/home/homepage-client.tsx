@@ -11,12 +11,12 @@ import {
   FileCheck2,
   GraduationCap,
   Layers,
-  Linkedin,
   Megaphone,
   ShieldCheck,
   Signpost,
   Stethoscope,
 } from "lucide-react";
+import { LeadershipCard } from "@/components/sections/leadership-card";
 import {
   EMPANELMENT_GROUPS,
   ENGAGEMENT_SCOPES,
@@ -389,8 +389,10 @@ export function HomepageClient() {
                 Technology That Moves Healthcare Forward.
               </h2>
               <p className="mt-4 text-base leading-relaxed text-ink-muted">
-                Purpose-built software and cloud infrastructure aligned with clinical and
-                administrative workflows across hospitals, clinics, and diagnostic centres.
+                Led by <strong className="text-navy-700">Manjunath K</strong> (AI Engineer &amp;
+                Agentic Coder), our technology division delivers software and cloud infrastructure
+                aligned with clinical and administrative workflows across hospitals, clinics, and
+                diagnostic centres.
               </p>
               <div className="mt-6 grid grid-cols-2 gap-3 text-sm font-medium text-navy-700">
                 {[
@@ -567,49 +569,13 @@ export function HomepageClient() {
               Leadership
             </h2>
             <p className="mt-3 text-base text-ink-muted">
-              Guided by practitioners with direct experience in hospital administration, quality
-              systems, insurance coordination, and clinical operations.
+              Guided by healthcare quality, operational, and technology engineering leaders.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="mt-10 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {LEADERSHIP_TEAM.map((leader) => (
-              <div
-                key={leader.name}
-                className="rounded-2xl border border-border bg-surface/50 p-7"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-700 font-heading text-sm font-bold text-gold-300">
-                      {leader.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-xl font-bold text-navy-700">{leader.name}</h3>
-                      <p className="text-sm font-semibold text-teal-600">{leader.role}</p>
-                    </div>
-                  </div>
-                  {leader.linkedinUrl && (
-                    <a
-                      href={leader.linkedinUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-semibold text-navy-700 hover:border-teal-500"
-                    >
-                      <Linkedin className="h-3.5 w-3.5 text-teal-600" />
-                      LinkedIn
-                    </a>
-                  )}
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-ink-muted">{leader.focus}</p>
-                <ul className="mt-4 space-y-2 border-t border-border pt-4 text-sm text-ink">
-                  {leader.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <LeadershipCard key={leader.name} leader={leader} />
             ))}
           </div>
         </div>

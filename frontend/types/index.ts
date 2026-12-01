@@ -29,6 +29,8 @@ export interface LeadershipMember {
   focus: string;
   highlights: string[];
   linkedinUrl?: string;
+  portfolioUrl?: string;
+  email?: string;
 }
 
 export interface EngagementScope {
