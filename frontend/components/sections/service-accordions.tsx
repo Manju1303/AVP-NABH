@@ -14,7 +14,7 @@ export function ServiceAccordions({ groups }: { groups: AccordionGroup[] }) {
   const [openId, setOpenId] = useState<string | null>(groups[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white shadow-soft">
+    <div className="divide-y divide-border rounded-2xl border border-border bg-white">
       {groups.map((grp) => {
         const isOpen = openId === grp.id;
         return (
@@ -23,24 +23,24 @@ export function ServiceAccordions({ groups }: { groups: AccordionGroup[] }) {
               type="button"
               onClick={() => setOpenId(isOpen ? null : grp.id)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-brand-soft/35"
+              className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-surface/60"
             >
               <div>
-                <h3 className="font-heading text-base font-bold text-ink">{grp.title}</h3>
-                <p className="mt-0.5 text-xs text-ink-subtle">{grp.summary}</p>
+                <h3 className="font-heading text-base font-bold text-navy-700">{grp.title}</h3>
+                <p className="mt-0.5 text-xs text-ink-muted">{grp.summary}</p>
               </div>
               <ChevronDown
-                className={`h-5 w-5 shrink-0 text-brand-teal transition-transform duration-200 ${
+                className={`h-5 w-5 shrink-0 text-teal-600 transition-transform ${
                   isOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
             {isOpen && (
-              <div className="border-t border-border bg-brand-warm px-6 py-5">
+              <div className="border-t border-border bg-surface/50 px-6 py-5">
                 <ul className="grid gap-2.5 sm:grid-cols-2">
                   {grp.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-ink">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal" />
+                    <li key={item} className="flex items-start gap-2 text-sm text-ink">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
                       <span>{item}</span>
                     </li>
                   ))}

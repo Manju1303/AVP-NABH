@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { AlertCircle, CheckCircle2, Mail, MessageCircle, Send } from "lucide-react";
-import { EIGHT_SERVICES } from "@/lib/site-data";
+import { NINE_SERVICES } from "@/lib/site-data";
 import { buildWhatsAppUrl } from "@/lib/utils";
 import { useApp } from "@/components/providers/app-provider";
 import { Button } from "@/components/ui/button";
@@ -16,19 +16,19 @@ interface EnquiryFormProps {
 }
 
 export function EnquiryForm({
-  defaultService = "NABH & Hospital Accreditation Consulting",
+  defaultService = "Hospital Accreditation & Quality Consulting",
   sourcePage = "/",
-  title = "Request a Consultation",
-  subtitle = "Share your requirement and our team will respond through your preferred channel.",
+  title = "Send an Enquiry",
+  subtitle = "Share your requirements and our team will respond through your preferred contact channel.",
 }: EnquiryFormProps) {
   const { settings } = useApp();
   const [fullName, setFullName] = useState("");
   const [organisationName, setOrganisationName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [location, setLocation] = useState("");
+  const [city, setCity] = useState("");
   const [service, setService] = useState(defaultService);
-  const [requirement, setRequirement] = useState("");
+  const [message, setMessage] = useState("");
   const [consent, setConsent] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
@@ -40,22 +40,22 @@ export function EnquiryForm({
 
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp_number,
-    `Hello AVP DigiCare, I am ${fullName || "enquiring"} from ${organisationName || "our healthcare facility"} (${location || "India"}) regarding ${service}.`
+    `Hello AVP DigiCare, I am ${fullName || "enquiring"} from ${organisationName || "our healthcare facility"} (${city || "India"}) regarding ${service}.`
   );
 
   function buildMailtoHref(): string {
-    const subject = `AVP DigiCare Consultation — ${service} (${organisationName || fullName || "Website"})`;
+    const subject = `AVP DigiCare Enquiry — ${service} (${organisationName || fullName || "Website"})`;
     const body = [
       `Full Name: ${fullName.trim()}`,
       `Hospital / Organisation: ${organisationName.trim() || "Not specified"}`,
-      `Phone Number: ${phone.trim()}`,
-      `Email Address: ${email.trim()}`,
-      `Location: ${location.trim()}`,
-      `Required Service: ${service}`,
+      `Mobile Number: ${phone.trim()}`,
+      `Email: ${email.trim()}`,
+      `City: ${city.trim()}`,
+      `Service Required: ${service}`,
       `Source Page: ${sourcePage}`,
       "",
-      "Brief Requirement:",
-      requirement.trim() || "(No additional notes)",
+      "Message:",
+      message.trim() || "(No additional notes)",
     ].join("\n");
     return `mailto:${settings.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
@@ -66,12 +66,12 @@ export function EnquiryForm({
     setSuccessMsg(null);
     setFallbackMailto(null);
 
-    if (!fullName.trim() || !phone.trim() || !email.trim() || !location.trim()) {
-      setErrorMsg("Please complete Full Name, Phone Number, Email Address, and Location.");
+    if (!fullName.trim() || !phone.trim() || !email.trim() || !city.trim()) {
+      setErrorMsg("Please complete Full Name, Mobile Number, Email, and City.");
       return;
     }
     if (!/^[+\d\s()-]{8,20}$/.test(phone.trim())) {
-      setErrorMsg("Please enter a valid telephone or mobile number.");
+      setErrorMsg("Please enter a valid mobile or telephone number.");
       return;
     }
     if (!consent) {
@@ -82,7 +82,7 @@ export function EnquiryForm({
     if (!apiBase) {
       setFallbackMailto(buildMailtoHref());
       setErrorMsg(
-        `Direct server submission is currently unavailable in this static build. Please send your pre-filled consultation request directly by email to ${settings.contact_email}.`
+        `Direct server submission requires configuring NEXT_PUBLIC_API_URL with the deployed enquiry API. You can send this pre-filled enquiry directly via email to ${settings.contact_email}.`
       );
       return;
     }
@@ -97,9 +97,9 @@ export function EnquiryForm({
           organisation_name: organisationName.trim(),
           phone: phone.trim(),
           email: email.trim(),
-          city: location.trim(),
+          city: city.trim(),
           required_service: service,
-          message: requirement.trim(),
+          message: message.trim(),
           consent_accepted: true,
           source_page: sourcePage,
         }),
@@ -116,20 +116,20 @@ export function EnquiryForm({
         throw new Error(detail);
       }
 
-      setSuccessMsg("Your consultation request has been received by the AVP DigiCare team.");
+      setSuccessMsg("Your enquiry has been received by our consulting team.");
       setFullName("");
       setOrganisationName("");
       setPhone("");
       setEmail("");
-      setLocation("");
-      setRequirement("");
+      setCity("");
+      setMessage("");
       setConsent(false);
     } catch (err) {
       setFallbackMailto(buildMailtoHref());
       setErrorMsg(
         err instanceof Error
-          ? `${err.message} You can also send your pre-filled request directly by email.`
-          : "The enquiry service is currently unreachable. Please send your pre-filled request by email."
+          ? `${err.message} You can also send your pre-filled enquiry directly by email.`
+          : "The enquiry server is currently unreachable. Please send your pre-filled enquiry by email."
       );
     } finally {
       setSubmitting(false);
@@ -143,13 +143,13 @@ export function EnquiryForm({
       noValidate
     >
       <div className="border-b border-border pb-4">
-        <h3 className="font-heading text-xl font-bold text-ink">{title}</h3>
-        <p className="mt-1 text-sm text-ink-subtle">{subtitle}</p>
+        <h3 className="font-heading text-xl font-bold text-navy-700">{title}</h3>
+        <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>
       </div>
 
       {successMsg && (
-        <div className="flex items-start gap-3 rounded-xl border border-brand-teal/30 bg-brand-soft/60 p-4 text-sm text-brand-deep">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-teal" />
+        <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
           <p>{successMsg}</p>
         </div>
       )}
@@ -163,10 +163,10 @@ export function EnquiryForm({
           {fallbackMailto && (
             <a
               href={fallbackMailto}
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-deep px-4 py-2 text-xs font-semibold text-white hover:bg-brand-teal"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-4 py-2 text-xs font-semibold text-white hover:bg-navy-800"
             >
               <Mail className="h-4 w-4" />
-              Email Pre-Filled Request to {settings.contact_email}
+              Send Pre-Filled Enquiry to {settings.contact_email}
             </a>
           )}
         </div>
@@ -174,7 +174,7 @@ export function EnquiryForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
             Full Name *
           </label>
           <Input
@@ -185,7 +185,7 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
             Hospital / Organisation
           </label>
           <Input
@@ -195,20 +195,20 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
-            Phone Number *
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
+            Mobile Number *
           </label>
           <Input
             required
             type="tel"
-            placeholder="Phone or mobile number"
+            placeholder="10-digit mobile number"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
-            Email Address *
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
+            Email *
           </label>
           <Input
             required
@@ -219,72 +219,75 @@ export function EnquiryForm({
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
-            Location *
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
+            City *
           </label>
           <Input
             required
-            placeholder="City / State"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
+            placeholder="e.g. Erode, Chennai, Coimbatore"
+            value={city}
+            onChange={(e) => setCity(e.target.value)}
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
-            Required Service *
+          <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
+            Service Required *
           </label>
           <Select value={service} onChange={(e) => setService(e.target.value)}>
-            {EIGHT_SERVICES.map((s) => (
-              <option key={s.id} value={s.title}>
+            {NINE_SERVICES.map((s) => (
+              <option key={s.slug} value={s.title}>
                 {s.title}
               </option>
             ))}
-            <option value="TPA, Insurance & Government Empanelment">
-              TPA, Insurance &amp; Government Empanelment
+            <option value="TPA & Insurance Company Empanelment">
+              TPA &amp; Insurance Company Empanelment
+            </option>
+            <option value="ROHINI / Government Schemes (PM-JAY, CGHS, ECHS, ESIC)">
+              ROHINI / Government Schemes (PM-JAY, CGHS, ECHS, ESIC)
             </option>
           </Select>
         </div>
       </div>
 
       <div>
-        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink">
-          Brief Requirement
+        <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-700">
+          Message
         </label>
         <Textarea
           rows={3}
-          placeholder="Outline your hospital goals, accreditation stage, or technology requirements..."
-          value={requirement}
-          onChange={(e) => setRequirement(e.target.value)}
+          placeholder="Tell us about your facility or enquiry..."
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
         />
       </div>
 
-      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-subtle">
+      <label className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
         <input
           type="checkbox"
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded border-border text-brand-teal focus:ring-brand-teal"
+          className="mt-0.5 h-4 w-4 rounded border-border text-teal-600 focus:ring-teal-500"
         />
         <span>
           I consent to AVP DigiCare Consulting Services using these details solely to respond to my
-          consultation request in accordance with the Privacy Policy.
+          enquiry in accordance with the Privacy Policy.
         </span>
       </label>
 
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <Button type="submit" disabled={submitting} size="lg" className="w-full sm:w-auto">
           <Send className="h-4 w-4" />
-          {submitting ? "Submitting..." : "Submit Consultation Request"}
+          {submitting ? "Submitting..." : "Submit Enquiry"}
         </Button>
         {waUrl && (
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-lg border border-border px-5 text-sm font-semibold text-brand-deep transition-colors hover:border-brand-teal hover:bg-brand-soft/50"
+            className="inline-flex h-12 items-center gap-2 rounded-lg border border-border px-5 text-sm font-semibold text-navy-700 hover:border-teal-500 hover:text-teal-600"
           >
-            <MessageCircle className="h-4 w-4 text-brand-teal" />
-            WhatsApp Desk
+            <MessageCircle className="h-4 w-4 text-teal-600" />
+            WhatsApp Enquiry
           </a>
         )}
       </div>

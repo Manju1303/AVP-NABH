@@ -9,7 +9,7 @@ export function WhatsAppFab() {
   const { settings } = useApp();
   const href = buildWhatsAppUrl(
     settings.whatsapp_number,
-    "Hello AVP DigiCare, I would like to request information regarding hospital consulting or healthcare IT solutions."
+    "Hello AVP DigiCare, I would like to request information regarding hospital consulting / IT solutions."
   );
 
   if (!href) {
@@ -22,7 +22,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with AVP DigiCare on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-deep px-4 py-3 text-sm font-semibold text-white shadow-lift transition-all hover:scale-105 hover:bg-brand-teal"
+      className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#128C7E] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-[#0E7266]"
     >
       <MessageCircle className="h-5 w-5" />
       <span className="hidden sm:inline">WhatsApp Desk</span>

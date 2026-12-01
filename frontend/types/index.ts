@@ -9,11 +9,13 @@ export interface PublicSettings {
 }
 
 export interface ServiceDivision {
-  id: string;
   number: string;
+  slug: string;
+  category: "Healthcare Consulting" | "Hospital Support" | "Technology & Growth" | "Specialist Network";
   title: string;
   shortTitle: string;
   href: string;
+  headline?: string;
   summary: string;
   icon: string;
   offerings: string[];
@@ -24,9 +26,16 @@ export interface LeadershipMember {
   initials: string;
   name: string;
   role: string;
-  bio: string;
+  focus: string;
   highlights: string[];
   linkedinUrl?: string;
   portfolioUrl?: string;
   email?: string;
+}
+
+export interface EngagementScope {
+  title: string;
+  category: string;
+  description: string;
+  deliverables: string[];
 }

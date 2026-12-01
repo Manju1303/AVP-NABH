@@ -1,198 +1,207 @@
-import { LeadershipMember, PublicSettings, ServiceDivision } from "@/types";
+import { EngagementScope, LeadershipMember, PublicSettings, ServiceDivision } from "@/types";
 
 export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   business_name: "AVP DigiCare Consulting Services",
   brand_name: "AVP DigiCare",
-  tagline: "Advancing Healthcare Through Quality, Technology & Expertise.",
+  tagline: "Your Complete Partner in Healthcare Excellence.",
   primary_phone: "",
   whatsapp_number: "",
   contact_email: "avpdigicare@gmail.com",
   office_address: "Kavindapadi, Bhavani Taluk, Erode District, Tamil Nadu, India",
 };
 
-export const TRUST_AREAS = [
-  { label: "Healthcare Quality", icon: "ShieldCheck" },
-  { label: "Hospital Consulting", icon: "Building2" },
-  { label: "Accreditation Support", icon: "ClipboardCheck" },
-  { label: "Healthcare Technology", icon: "Cpu" },
-  { label: "Insurance Empanelment", icon: "FileCheck2" },
-  { label: "Specialist Medical Support", icon: "Stethoscope" },
-];
-
-export const EIGHT_SERVICES: ServiceDivision[] = [
+export const NINE_SERVICES: ServiceDivision[] = [
   {
-    id: "nabh",
     number: "01",
-    title: "NABH Accreditation & Quality Consulting",
-    shortTitle: "NABH & Quality",
-    href: "/services#nabh",
+    slug: "nabh-accreditation",
+    category: "Healthcare Consulting",
+    title: "Hospital Accreditation & Quality Consulting",
+    shortTitle: "Accreditation & Quality",
+    href: "/nabh-accreditation",
     summary:
-      "Structured guidance across Entry-Level, Pre-Entry, SHCO, and Full Accreditation standards, documentation, internal audits, and patient safety.",
+      "Structured advisory for NABH, Pre-Entry, NABL, and QCI quality preparedness—covering gap assessments, SOP implementation, audits, and patient safety.",
     icon: "ShieldCheck",
     offerings: [
-      "NABH Entry-Level and Pre-Entry support",
-      "SHCO and Full Accreditation guidance",
-      "Documentation and SOP development",
-      "Internal audits and readiness assessments",
-      "Quality management systems",
-      "Patient safety and infection control",
+      "NABH Accreditation Support",
+      "NABH Pre-Entry and Entry-Level Support",
+      "NABH Documentation and Implementation",
+      "Hospital Quality Management Systems",
+      "QCI Certification Support",
+      "NABL Accreditation Support",
+      "Internal Audits & Mock Assessments",
+      "Hospital Gap Assessments",
+      "Patient Safety & Infection Control",
+      "Quality Improvement & Standard Operating Procedures",
+      "Staff Training and Compliance Preparation",
     ],
     disclaimer:
-      "AVP DigiCare provides independent consulting support and is not officially affiliated with NABH. Accreditation outcomes are decided solely by the accrediting body.",
+      "AVP DigiCare Consulting Services provides independent quality advisory. We are not affiliated with NABH, NABL, or QCI and do not guarantee certification outcomes.",
   },
   {
-    id: "management",
     number: "02",
-    title: "Hospital Management & Consulting",
-    shortTitle: "Hospital Management",
-    href: "/services#management",
+    slug: "insurance-empanelment",
+    category: "Healthcare Consulting",
+    title: "Hospital Empanelment & Insurance Consulting",
+    shortTitle: "Empanelment & Insurance",
+    href: "/insurance-empanelment",
     summary:
-      "Practical hospital administration, operational improvement, workflow optimisation, and performance management for sustainable clinical delivery.",
-    icon: "Building2",
-    offerings: [
-      "Hospital administration advisory",
-      "Operational improvement",
-      "Department workflow optimisation",
-      "Performance management frameworks",
-      "Hospital development support",
-    ],
-  },
-  {
-    id: "empanelment",
-    number: "03",
-    title: "Insurance, TPA & Hospital Empanelment",
-    shortTitle: "Insurance & TPA Empanelment",
-    href: "/services#empanelment",
-    summary:
-      "Empanelment application assistance, TPA and insurer coordination, claims workflow guidance, and hospital network onboarding support.",
+      "End-to-end empanelment readiness and documentation assistance across TPAs, health insurers, government schemes, GIPSA/GIC panels, and ROHINI registration.",
     icon: "FileCheck2",
     offerings: [
-      "Insurance empanelment assistance",
-      "TPA coordination",
-      "Documentation support",
-      "Claims workflow assistance",
-      "Hospital network onboarding support",
+      "TPA Empanelment (Medi Assist, MDIndia, Paramount, FHPL, Vidal, Raksha, MedSave, Alankit & others)",
+      "Insurance Company Empanelment (Star Health, PSU & private insurers)",
+      "Government & Institutional Schemes (PM-JAY, CGHS, ECHS, ESIC, DGHS, DGEHS, GIC & GIPSA)",
+      "ROHINI Registration & Hospital Registration Guidance",
+      "Eligibility Assessment, Application Preparation & Submission Assistance",
+      "Inspection Preparation, Empanelment Renewal & Claims Process Guidance",
     ],
     disclaimer:
-      "Empanelment decisions rest solely with the respective insurers, TPAs, or scheme authorities.",
+      "Empanelment approvals depend solely on the respective insurer, TPA, or scheme authority. AVP DigiCare does not imply official partnerships or guaranteed panel approval.",
   },
   {
-    id: "marketing",
-    number: "04",
-    title: "Healthcare Digital Marketing",
-    shortTitle: "Digital Marketing",
-    href: "/services#marketing",
+    number: "03",
+    slug: "hospital-management",
+    category: "Healthcare Consulting",
+    title: "Hospital Management Consulting",
+    shortTitle: "Hospital Management",
+    href: "/hospital-management",
     summary:
-      "Accessible hospital websites, healthcare branding, medical SEO, ethical digital campaigns, and patient engagement strategies.",
-    icon: "Megaphone",
+      "Practical planning, workflow optimisation, workforce management, and performance analysis to help hospitals operate reliably and grow sustainably.",
+    icon: "Building2",
     offerings: [
-      "Hospital websites",
-      "Healthcare branding",
-      "Search engine optimisation (SEO)",
-      "Digital campaigns",
-      "Social media management",
-      "Patient engagement strategies",
+      "Hospital Setup and Planning Support",
+      "Hospital Operations Consulting & Operational Management",
+      "Workflow Optimisation & Department Coordination",
+      "Human Resource Planning & Staff Management",
+      "Administrative Consulting & Process Improvement",
+      "Performance Analysis, Operational Efficiency & Growth Strategy",
     ],
   },
   {
-    id: "it-solutions",
+    number: "04",
+    slug: "hospital-support",
+    category: "Hospital Support",
+    title: "Hospital Support & Integrated Solutions",
+    shortTitle: "Integrated Hospital Support",
+    href: "/hospital-support",
+    headline: "Complete Support for Every Stage of Hospital Operations.",
+    summary:
+      "Coordinated operational, compliance, infrastructure, and staffing assistance designed to keep clinical teams focused on patient care.",
+    icon: "Layers",
+    offerings: [
+      "Hospital Documentation Assistance",
+      "Hospital Registration and Compliance Guidance",
+      "Hospital Infrastructure & Department Setup Support",
+      "Hospital Signage, Wayfinding, Safety & Information Signage",
+      "Biomedical Waste Management Coordination",
+      "Fire and Safety Compliance Coordination",
+      "Hospital Staff Recruitment Assistance & Staff Training",
+      "Quality Awareness Programmes, Administrative Support & Hospital Branding",
+    ],
+  },
+  {
     number: "05",
-    title: "Healthcare IT & Technology Solutions",
+    slug: "it-solutions",
+    category: "Technology & Growth",
+    title: "IT Solutions & Healthcare Technology",
     shortTitle: "IT Solutions",
     href: "/it-solutions",
     summary:
-      "Hospital Management Systems, ERP, EMR/EHR integrations, custom healthcare software, AI workflow automation, analytics, and cloud infrastructure.",
+      "Modern hospital software, ERP, EMR/EHR integration, custom web and mobile applications, cloud infrastructure, analytics, and practical workflow automation.",
     icon: "Cpu",
     offerings: [
-      "Hospital Management Systems (HMS)",
-      "Hospital ERP",
-      "EMR/EHR integrations",
-      "Custom software development & healthcare applications",
-      "AI-powered automation",
-      "Analytics dashboards & cloud solutions",
-    ],
-  },
-  {
-    id: "second-opinion",
-    number: "06",
-    title: "Second Opinion & Specialist Doctor Network",
-    shortTitle: "Second Opinion",
-    href: "/second-opinion",
-    summary:
-      "Connecting patients with qualified medical specialists for independent medical second opinions and confidential report coordination.",
-    icon: "Stethoscope",
-    offerings: [
-      "Specialist doctor consultations",
-      "Independent medical second opinions",
-      "Patient support",
-      "Medical document coordination",
+      "Hospital Management Systems (HMS) & Hospital ERP Solutions",
+      "Appointment Management, Billing & Administration Systems",
+      "EMR/EHR Integration & Telemedicine Technology Integration",
+      "Custom Hospital Software, Website & Mobile App Development",
+      "Healthcare Digital Transformation & AI-Powered Automation",
+      "Healthcare Chatbots & Data Analytics Reporting",
+      "Cloud Infrastructure, Networking Solutions & IT Support",
     ],
     disclaimer:
-      "AVP DigiCare is not a medical practitioner and does not provide emergency care. Opinions are delivered strictly by credential-verified clinicians.",
+      "Technology modules and integrations are scoped specifically to each hospital's infrastructure and verified operational requirements.",
   },
   {
-    id: "training",
-    number: "07",
-    title: "Hospital Training & HR Solutions",
-    shortTitle: "Training & HR",
-    href: "/services#training",
+    number: "06",
+    slug: "healthcare-digital-marketing",
+    category: "Technology & Growth",
+    title: "Healthcare Digital Marketing",
+    shortTitle: "Digital Marketing",
+    href: "/healthcare-digital-marketing",
     summary:
-      "NABH awareness training, staff development, hospital workforce training, recruitment assistance, and operational quality workshops.",
+      "Ethical hospital branding, accessible website development, medical SEO, Google Business Profile management, and patient engagement campaigns.",
+    icon: "Megaphone",
+    offerings: [
+      "Healthcare Website Development",
+      "Search Engine Optimisation (SEO)",
+      "Google Business Profile Management",
+      "Social Media Management & Google Ads",
+      "Hospital Branding & Digital Patient Engagement",
+      "Online Reputation Management & Healthcare Content Strategy",
+    ],
+  },
+  {
+    number: "07",
+    slug: "hospital-training-hr",
+    category: "Hospital Support",
+    title: "Hospital Training & HR",
+    shortTitle: "Training & HR",
+    href: "/hospital-training-hr",
+    summary:
+      "Structured NABH awareness, patient safety, quality training, recruitment assistance, and healthcare HR process development for hospital teams.",
     icon: "GraduationCap",
     offerings: [
-      "NABH awareness training",
-      "Staff development",
-      "Hospital workforce training",
-      "Recruitment assistance",
-      "Quality and operational training",
+      "NABH Awareness Training & Hospital Quality Training",
+      "Patient Safety Training & Staff Development",
+      "HR Process Development & Recruitment Assistance",
+      "Hospital Administration Training & Professional Development",
     ],
   },
   {
-    id: "signage",
     number: "08",
-    title: "Hospital Signage & Infrastructure Solutions",
+    slug: "hospital-signage",
+    category: "Hospital Support",
+    title: "Hospital Signage & Infrastructure",
     shortTitle: "Signage & Infrastructure",
-    href: "/services#signage",
+    href: "/hospital-signage",
     summary:
-      "Clear hospital signage, wayfinding systems, statutory displays, department identification, and healthcare infrastructure branding.",
+      "Clear hospital wayfinding, department identification, statutory safety signage, patient information displays, and facility branding support.",
     icon: "Signpost",
     offerings: [
-      "Hospital signage",
-      "Wayfinding systems",
-      "Statutory displays",
-      "Department identification",
-      "Healthcare infrastructure branding",
+      "Hospital Wayfinding & Directional Signage",
+      "Department Identification",
+      "Safety Signage & Quality and Compliance Signage",
+      "Patient Information Signage",
+      "Hospital Branding & Infrastructure Planning Support",
     ],
+  },
+  {
+    number: "09",
+    slug: "second-opinion",
+    category: "Specialist Network",
+    title: "Specialist Doctor Network & Second Opinion",
+    shortTitle: "Second Opinion",
+    href: "/second-opinion",
+    headline: "Expert Medical Opinions. Greater Clarity. Better-Informed Decisions.",
+    summary:
+      "Connect with qualified medical specialists for independent reviews of diagnoses, medical reports and treatment options through AVP DigiCare's specialist doctor network.",
+    icon: "Stethoscope",
+    offerings: [
+      "Independent specialist clinical review of diagnoses and reports",
+      "Multi-speciality medical opinion coordination",
+      "Secure medical report sharing and privacy safeguards",
+      "Informed consent and Indian telemedicine compliance protocols",
+    ],
+    disclaimer:
+      "AVP DigiCare is not itself a medical practitioner. Specialist opinions are provided solely by qualified, credential-verified doctors and are not intended for emergency care.",
   },
 ];
 
-export const NABH_SPOTLIGHT_ITEMS = [
-  "NABH readiness assessment",
-  "Documentation and SOPs",
-  "Internal audits",
-  "Quality indicators",
-  "Infection prevention and control",
-  "Staff training",
-  "Continuous improvement",
-];
-
-export const IT_SOLUTIONS_CAPABILITIES = [
-  "Hospital Management Systems",
-  "Hospital ERP",
-  "EMR/EHR Integrations",
-  "Custom Healthcare Applications",
-  "Appointment Management",
-  "Patient Management",
-  "AI-Powered Automation",
-  "Healthcare Analytics",
-  "Cloud Infrastructure",
-];
-
-export const EMPANELMENT_ACCORDION_GROUPS = [
+export const EMPANELMENT_GROUPS = [
   {
     id: "tpa",
-    title: "TPA Coordination & Empanelment Support",
-    summary: "Structured documentation assistance across Third Party Administrators.",
+    title: "A. TPA Empanelment",
+    summary: "Structured dossier preparation and coordination for Third Party Administrator panels.",
     items: [
       "Medi Assist",
       "MDIndia",
@@ -206,9 +215,9 @@ export const EMPANELMENT_ACCORDION_GROUPS = [
     ],
   },
   {
-    id: "insurers",
-    title: "Insurance Company Empanelment Documentation",
-    summary: "Eligibility review and application readiness for public and private health insurers.",
+    id: "insurance",
+    title: "B. Insurance Company Empanelment",
+    summary: "Documentation and eligibility readiness for public and private health insurers.",
     items: [
       "Star Health",
       "New India Assurance",
@@ -224,16 +233,30 @@ export const EMPANELMENT_ACCORDION_GROUPS = [
     ],
   },
   {
-    id: "schemes",
-    title: "Government Schemes, ROHINI & Onboarding",
-    summary: "Documentation preparation and claims workflow guidance for hospital networks.",
+    id: "government",
+    title: "C. Government & Institutional Schemes",
+    summary: "Application preparation and compliance readiness for public and institutional panels.",
     items: [
       "Ayushman Bharat PM-JAY",
-      "CGHS, ECHS, ESIC & DGHS/DGEHS (where applicable)",
-      "GIC and GIPSA panels",
-      "ROHINI Registration assistance",
-      "Inspection preparation & renewal support",
-      "Claims workflow assistance",
+      "CGHS (Central Government Health Scheme)",
+      "ECHS (Ex-Servicemen Contributory Health Scheme)",
+      "ESIC (Employees' State Insurance Corporation)",
+      "DGHS",
+      "DGEHS (where applicable)",
+      "GIC and GIPSA Panels",
+    ],
+  },
+  {
+    id: "registration",
+    title: "D. Registration & Documentation",
+    summary: "End-to-end file assembly, inspection readiness, renewals, and claims desk guidance.",
+    items: [
+      "ROHINI Registration Assistance",
+      "Hospital Registration Guidance",
+      "Empanelment Documentation & Application Preparation",
+      "Eligibility Assessment & Application Submission Assistance",
+      "Inspection Preparation & Empanelment Renewal Support",
+      "Claims Process Guidance & Insurance Coordination",
     ],
   },
 ];
@@ -251,23 +274,12 @@ export const SECOND_OPINION_SPECIALTIES = [
   "Gynaecology",
 ];
 
-export const SECOND_OPINION_SAFEGUARDS = [
-  {
-    title: "Doctor Qualification Verification",
-    desc: "Practitioner qualifications and medical council registrations are verified prior to listing or case assignment.",
-  },
-  {
-    title: "Explicit Patient Consent",
-    desc: "Consultations follow structured informed consent and Indian telemedicine transparency standards.",
-  },
-  {
-    title: "Confidential Document Handling",
-    desc: "Medical records and reports are never exposed publicly and remain restricted to authorised review.",
-  },
-  {
-    title: "Specialist Coordination",
-    desc: "Independent specialist opinions support clarity alongside your primary treating physician.",
-  },
+export const SECOND_OPINION_STEPS = [
+  { step: "01", title: "Submit Your Medical Enquiry", desc: "Share your specialty requirement and preferred consultation details." },
+  { step: "02", title: "Connect With a Relevant Specialist", desc: "Our coordination team routes your case to a verified specialist once onboarded." },
+  { step: "03", title: "Share Medical Reports Securely", desc: "Diagnostic summaries and imaging are exchanged through private, consent-backed channels." },
+  { step: "04", title: "Specialist Reviews Your Case", desc: "A qualified, registered clinician exercises independent judgement on your records." },
+  { step: "05", title: "Receive an Independent Medical Opinion", desc: "Review clear clinical guidance to support informed discussions with your treating doctor." },
 ];
 
 export const LEADERSHIP_TEAM: LeadershipMember[] = [
@@ -275,11 +287,12 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
     initials: "MP",
     name: "M. Pooranachandran",
     role: "Managing Director",
-    bio: "Leads hospital administration advisory, business development, insurance management coordination, clinical service delivery alignment, and NABH compliance coordination.",
+    focus:
+      "Leads hospital administration advisory, business development, insurance management coordination, clinical service delivery alignment, and NABH compliance coordination.",
     highlights: [
-      "Hospital administration & operational workflow alignment",
-      "NABH coordinator experience for accreditation readiness",
-      "Insurance management & business development",
+      "Hospital administration and operational workflow structuring",
+      "NABH coordinator experience supporting initial accreditation and renewal readiness",
+      "Insurance management and integrated healthcare technology alignment",
     ],
     linkedinUrl: "https://in.linkedin.com/in/pooranachandran-ms",
   },
@@ -287,22 +300,24 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
     initials: "PL",
     name: "Dr. Pushpalatha",
     role: "Managing Partner",
-    bio: "Guides hospital quality systems, NABH standard implementation, patient safety protocols, internal audits, SOP documentation, and healthcare staff training.",
+    focus:
+      "Guides hospital quality systems, NABH standard implementation, patient safety protocols, internal audits, SOP documentation, and healthcare staff training.",
     highlights: [
-      "Hospital quality management & NABH implementation",
-      "Patient safety protocols, internal audits & SOPs",
-      "Staff training & continuous process improvement",
+      "Hospital quality management and NABH compliance implementation",
+      "Patient safety protocols, internal audits, and SOP standardisation",
+      "Staff training and continuous process improvement leadership",
     ],
   },
   {
     initials: "MK",
     name: "Manjunath K",
     role: "Head — IT Solutions & Healthcare Technology",
-    bio: "Leads AVP DigiCare's healthcare technology division, architecting hospital software systems, web and mobile platforms, workflow automation, and cloud infrastructure.",
+    focus:
+      "Leads AVP DigiCare's healthcare technology division, architecting hospital software systems, web and mobile platforms, AI workflow automation, and cloud infrastructure.",
     highlights: [
-      "Hospital Management Systems (HMS), ERP & EMR workflows",
-      "Healthcare workflow automation & digital portals",
-      "Custom web/mobile applications & cloud infrastructure",
+      "Hospital Management Systems (HMS), ERP, and EMR/EHR workflow engineering",
+      "Healthcare workflow automation, digital portals, and intelligent assistants",
+      "Custom web/mobile development, data analytics, and cloud infrastructure",
     ],
     email: "manjunathmanjunath5282@gmail.com",
     portfolioUrl: "https://manju1303.github.io/Portfolio/",
@@ -310,25 +325,94 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
   },
 ];
 
-export const HOW_WE_WORK_STEPS = [
+export const WHY_AVP_DIFFERENTIATORS = [
+  {
+    title: "Comprehensive Healthcare Services",
+    description:
+      "Nine integrated divisions covering accreditation, empanelment, operations, technology, staffing, and specialist medical opinions.",
+  },
+  {
+    title: "Healthcare-Focused Consulting",
+    description:
+      "Advisory shaped specifically for hospitals, nursing homes, clinics, and diagnostic centres rather than generic business templates.",
+  },
+  {
+    title: "Integrated Support Solutions",
+    description:
+      "Practical coordination across documentation, statutory compliance, signage, biomedical waste, fire safety, and staff readiness.",
+  },
+  {
+    title: "Technology-Driven Approach",
+    description:
+      "Connect clinical governance with HMS, ERP, EMR/EHR integrations, digital portals, and operational analytics.",
+  },
+  {
+    title: "Specialist Medical Network",
+    description:
+      "Structured second-opinion workflows built around credential verification, informed consent, and clinical independence.",
+  },
+  {
+    title: "Practical Implementation Support",
+    description:
+      "Step-by-step execution alongside hospital administrators and clinical heads without disrupting daily patient care.",
+  },
+];
+
+export const WORKING_APPROACH = [
   {
     step: "01",
     title: "Understand",
-    description: "Understand the hospital's requirements and objectives.",
+    description: "Review your facility profile, clinical scope, operational gaps, and immediate priorities.",
   },
   {
     step: "02",
-    title: "Assess",
-    description: "Evaluate current operations, quality and technology requirements.",
+    title: "Strategise",
+    description: "Define a clear roadmap across accreditation, empanelment, workflows, or technology systems.",
   },
   {
     step: "03",
     title: "Implement",
-    description: "Provide consulting, documentation, training and technology support.",
+    description: "Execute documentation, portal filings, staff training, infrastructure setup, or software integration.",
   },
   {
     step: "04",
-    title: "Improve",
-    description: "Support continuous improvement and operational excellence.",
+    title: "Support and Improve",
+    description: "Conduct audits, resolve queries, train teams, and sustain long-term operational quality.",
+  },
+];
+
+export const ENGAGEMENT_SCOPES: EngagementScope[] = [
+  {
+    title: "Accreditation & Quality System Implementation",
+    category: "Accreditation & Quality",
+    description:
+      "Gap assessment, departmental SOP manuals, quality indicators, internal audits, and mock assessments for hospitals and nursing homes.",
+    deliverables: [
+      "NABH & QCI compliance gap checklist",
+      "Departmental policy manuals and registers",
+      "Staff quality training and mock audit review",
+    ],
+  },
+  {
+    title: "Hospital Empanelment & Insurance Desk Structuring",
+    category: "Empanelment & Insurance",
+    description:
+      "ROHINI registration, TPA and insurer dossier preparation, government scheme readiness, and hospital insurance desk SOPs.",
+    deliverables: [
+      "TPA, insurer & scheme application dossiers",
+      "Pre-authorisation and claims process guidance",
+      "Inspection readiness and renewal tracking",
+    ],
+  },
+  {
+    title: "Hospital Operations, Support & HealthTech Modernisation",
+    category: "Operations & Technology",
+    description:
+      "Department workflow optimisation, wayfinding signage planning, HMS/ERP advisory, and healthcare digital presence.",
+    deliverables: [
+      "OPD/IPD workflow and workforce alignment",
+      "Safety, directional and patient information signage plan",
+      "HMS, appointment system and website architecture",
+    ],
   },
 ];

@@ -22,24 +22,24 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="border-b border-border bg-brand-warm py-3 text-xs text-ink-subtle">
+    <nav aria-label="Breadcrumb" className="border-b border-border bg-white py-3 text-xs text-ink-muted">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="container-corporate flex flex-wrap items-center gap-1.5">
-        <Link href="/" className="font-medium transition-colors hover:text-brand-deep">
+        <Link href="/" className="font-medium hover:text-teal-600">
           Home
         </Link>
         {items.map((item) => (
           <span key={item.label} className="inline-flex items-center gap-1.5">
-            <ChevronRight className="h-3.5 w-3.5 text-ink-subtle/70" />
+            <ChevronRight className="h-3.5 w-3.5 text-ink-subtle" />
             {item.href ? (
-              <Link href={item.href} className="font-medium transition-colors hover:text-brand-deep">
+              <Link href={item.href} className="font-medium hover:text-teal-600">
                 {item.label}
               </Link>
             ) : (
-              <span className="font-semibold text-brand-deep">{item.label}</span>
+              <span className="font-semibold text-navy-700">{item.label}</span>
             )}
           </span>
         ))}

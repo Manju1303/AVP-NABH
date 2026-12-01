@@ -11,17 +11,17 @@ export const metadata: Metadata = {
 
 export default function MedicalDisclaimerPage() {
   return (
-    <div className="bg-brand-warm text-ink">
+    <div>
       <Breadcrumbs items={[{ label: "Medical Disclaimer" }]} />
       <PageHeader
         kicker="Clinical & Regulatory Notice"
         title="Medical & Regulatory Disclaimer"
         description="Clear boundaries regarding medical second opinions, emergency care, AI tools, and independent accreditation/empanelment consulting."
       />
-      <section className="py-14">
+      <section className="bg-surface py-14">
         <div className="container-corporate max-w-4xl">
-          <div className="space-y-5 rounded-3xl border border-border bg-white p-8 text-sm leading-relaxed text-ink-subtle shadow-card">
-            <h2 className="font-heading text-lg font-bold text-ink">
+          <div className="space-y-5 rounded-2xl border border-border bg-white p-8 text-sm leading-relaxed text-ink-muted shadow-card">
+            <h2 className="font-heading text-lg font-bold text-navy-700">
               1. Not a Medical Practitioner or Emergency Service
             </h2>
             <p>
@@ -29,7 +29,7 @@ export default function MedicalDisclaimerPage() {
               provide emergency or primary care. If a patient experiences acute symptoms or a medical
               emergency, visit the nearest hospital emergency department immediately.
             </p>
-            <h2 className="font-heading text-lg font-bold text-ink">
+            <h2 className="font-heading text-lg font-bold text-navy-700">
               2. Independent Clinical Judgement &amp; AI Policy
             </h2>
             <p>
@@ -37,7 +37,7 @@ export default function MedicalDisclaimerPage() {
               after reviewing patient records under informed consent. AI-generated content is never
               presented as a doctor&apos;s medical opinion.
             </p>
-            <h2 className="font-heading text-lg font-bold text-ink">
+            <h2 className="font-heading text-lg font-bold text-navy-700">
               3. Independent Accreditation &amp; Empanelment Advisory
             </h2>
             <p>

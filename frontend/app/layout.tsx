@@ -13,27 +13,30 @@ const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AVP DigiCare Consulting Services | Healthcare Consulting & HealthTech",
+    default: "AVP DigiCare Consulting Services | Healthcare Consulting, Empanelment & Technology",
     template: "%s | AVP DigiCare",
   },
   description:
-    "Advancing healthcare through quality, technology, and expertise. NABH accreditation guidance, hospital management, insurance empanelment, HealthTech, and specialist second opinions.",
+    "Your Complete Partner in Healthcare Excellence. Consulting, hospital empanelment, operational support, healthcare IT solutions, and specialist second-opinion coordination.",
   keywords: [
-    "AVP DigiCare",
     "NABH Consultancy",
-    "Hospital Accreditation Support",
+    "NABH Accreditation Support",
+    "Hospital Empanelment Services",
+    "TPA Empanelment",
+    "Insurance Empanelment",
     "Hospital Management Consulting",
-    "Insurance and TPA Empanelment",
+    "Hospital Support Services",
     "Healthcare IT Solutions",
+    "Hospital Software Development",
     "Healthcare Digital Marketing",
     "Medical Second Opinion",
   ],
   openGraph: {
     type: "website",
     siteName: "AVP DigiCare Consulting Services",
-    title: "AVP DigiCare | Advancing Healthcare Through Quality, Technology & Expertise.",
+    title: "AVP DigiCare | Your Complete Partner in Healthcare Excellence.",
     description:
-      "Empowering hospitals and healthcare providers with accreditation guidance, operational excellence, insurance support, and intelligent healthcare technology.",
+      "Consulting. Empanelment. Technology. Specialist Medical Support.",
     url: siteUrl,
   },
   ...(gscVerification ? { verification: { google: gscVerification } } : {}),
@@ -49,7 +52,7 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: "AVP DigiCare Consulting Services",
     description:
-      "Healthcare consulting, NABH accreditation guidance, hospital management, insurance & TPA empanelment, healthcare IT solutions, and specialist second opinions.",
+      "Comprehensive healthcare consulting, hospital empanelment, hospital support, healthcare IT solutions, and specialist medical second-opinion coordination.",
     email: "avpdigicare@gmail.com",
     address: {
       "@type": "PostalAddress",
@@ -66,7 +69,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
         />
       </head>
       <body className="min-h-screen flex flex-col bg-surface text-ink">

@@ -13,8 +13,8 @@ Production-ready corporate healthcare consulting and technology website for **AV
 avp-digicare/
 ├── .github/workflows/deploy-pages.yml   # Automated GitHub Pages build & deployment
 ├── frontend/                            # Next.js (App Router), React, TypeScript, Tailwind CSS
-│   ├── app/                             # 9 primary, service, technology, and governance routes
-│   ├── components/                      # Editorial UI, navbar, footer, consultation forms, accordions
+│   ├── app/                             # 17 clean public, division, and governance routes
+│   ├── components/                      # Reusable editorial UI, navbar, footer, forms, accordions
 │   ├── lib/                             # Site data & utility helpers
 │   └── public/images/                   # Optimised healthcare & technology photography
 ├── backend/                             # Optional Python FastAPI public enquiry API
@@ -28,12 +28,20 @@ avp-digicare/
 
 ## Public Website Routes
 
-- `/` — Home (Editorial hero, trust strip, 8 service divisions, NABH spotlight, IT spotlight, second opinion network, about, leadership, methodology & consultation)
-- `/about-us` — Company overview, philosophy, mission, vision, values & leadership team
-- `/services` — All 8 integrated healthcare & technology divisions + expandable TPA/Insurance/Government Empanelment accordions
-- `/it-solutions` — Healthcare IT Solutions & Technology Division (HMS, workflows, dashboards, portals & automation)
-- `/second-opinion` — Specialist Doctor Network & Independent Second Opinions
-- `/contact` — Contact details & consultation request form
+- `/` — Home (13-section executive corporate layout + footer)
+- `/about-us` — Company introduction, philosophy, mission, vision, values & leadership
+- `/services` — All 9 divisions + expandable Empanelment & Insurance accordions
+- `/nabh-accreditation` — Service 01: Hospital Accreditation & Quality Consulting
+- `/insurance-empanelment` — Service 02: Hospital Empanelment & Insurance Consulting
+- `/hospital-management` — Service 03: Hospital Management Consulting
+- `/hospital-support` — Service 04: Hospital Support & Integrated Solutions
+- `/it-solutions` — Service 05: IT Solutions & Healthcare Technology
+- `/healthcare-digital-marketing` — Service 06: Healthcare Digital Marketing
+- `/hospital-training-hr` — Service 07: Hospital Training & HR
+- `/hospital-signage` — Service 08: Hospital Signage & Infrastructure
+- `/second-opinion` — Service 09: Specialist Doctor Network & Second Opinion
+- `/projects` — Representative advisory scopes & publication policy
+- `/contact` — Contact & consultation enquiry form
 - `/privacy-policy`, `/terms-and-conditions`, `/medical-disclaimer`
 - `/sitemap.xml` & `/robots.txt`
 
