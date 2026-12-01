@@ -311,12 +311,12 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
   {
     initials: "MK",
     name: "Manjunath K",
-    role: "Head — IT Solutions & Healthcare Technology · AI Engineer & Agentic Coder",
+    role: "Head — IT Solutions & Healthcare Technology",
     focus:
       "Leads AVP DigiCare's healthcare technology division, architecting hospital software systems, web and mobile platforms, AI workflow automation, and cloud infrastructure.",
     highlights: [
       "Hospital Management Systems (HMS), ERP, and EMR/EHR workflow engineering",
-      "AI-powered automation, healthcare chatbots, and agentic software systems",
+      "Healthcare workflow automation, digital portals, and intelligent assistants",
       "Custom web/mobile development, data analytics, and cloud infrastructure",
     ],
     email: "manjunathmanjunath5282@gmail.com",

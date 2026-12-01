@@ -4,6 +4,12 @@ import { ArrowRight, Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { ServiceAccordions } from "@/components/sections/service-accordions";
+import {
+  MotionReveal,
+  StaggerGrid,
+  StaggerItem,
+  TiltCard3D,
+} from "@/components/ui/motion-primitives";
 import { EMPANELMENT_GROUPS, NINE_SERVICES } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -35,46 +41,46 @@ export default function ServicesPage() {
 
       <section className="bg-surface py-16">
         <div className="container-corporate space-y-12">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {NINE_SERVICES.map((svc) => (
-              <div
-                key={svc.slug}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-card"
-              >
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-teal-600">
-                    <span>{svc.category}</span>
-                    <span className="text-ink-subtle">{svc.number}</span>
+              <StaggerItem key={svc.slug}>
+                <TiltCard3D className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-6 shadow-card transition-shadow hover:border-teal-300 hover:shadow-card-hover">
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-semibold text-teal-600">
+                      <span>{svc.category}</span>
+                      <span className="text-ink-subtle">{svc.number}</span>
+                    </div>
+                    <h2 className="mt-3 font-heading text-xl font-bold text-navy-700">{svc.title}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-muted">{svc.summary}</p>
+                    <ul className="mt-4 space-y-1.5 border-t border-border pt-4 text-xs text-ink">
+                      {svc.offerings.slice(0, 5).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h2 className="mt-3 font-heading text-xl font-bold text-navy-700">{svc.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{svc.summary}</p>
-                  <ul className="mt-4 space-y-1.5 border-t border-border pt-4 text-xs text-ink">
-                    {svc.offerings.slice(0, 5).map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-teal-600" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
-                  <Link
-                    href={svc.href}
-                    className="inline-flex items-center gap-1.5 font-semibold text-teal-600 hover:text-teal-700"
-                  >
-                    Explore Service <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link href="/contact#consultation" className="text-xs font-medium text-ink-subtle hover:text-navy-700">
-                    Enquire
-                  </Link>
-                </div>
-              </div>
+                  <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-sm">
+                    <Link
+                      href={svc.href}
+                      className="inline-flex items-center gap-1.5 font-semibold text-teal-600 hover:text-teal-700"
+                    >
+                      Explore Service <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                    <Link href="/contact#consultation" className="text-xs font-medium text-ink-subtle hover:text-navy-700">
+                      Enquire
+                    </Link>
+                  </div>
+                </TiltCard3D>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           {/* Detailed Empanelment & Insurance Accordions */}
-          <div className="grid items-start gap-10 rounded-2xl border border-border bg-white p-7 shadow-card lg:grid-cols-12 lg:p-10">
+          <MotionReveal>
+            <div className="grid items-start gap-10 rounded-2xl border border-border bg-white p-7 shadow-card lg:grid-cols-12 lg:p-10">
             <div className="space-y-4 lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-teal-600">
                 Service 02 Directory
@@ -104,7 +110,8 @@ export default function ServicesPage() {
             <div className="lg:col-span-7">
               <ServiceAccordions groups={EMPANELMENT_GROUPS} />
             </div>
-          </div>
+            </div>
+          </MotionReveal>
         </div>
       </section>
     </div>

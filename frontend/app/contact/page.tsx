@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { useApp } from "@/components/providers/app-provider";
+import { MotionReveal } from "@/components/ui/motion-primitives";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 export default function ContactPage() {
@@ -27,7 +28,7 @@ export default function ContactPage() {
 
       <section id="consultation" className="bg-surface py-16">
         <div className="container-corporate grid gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-5">
+          <MotionReveal className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-border bg-white p-7 shadow-card space-y-5">
               <h2 className="font-heading text-xl font-bold text-navy-700">
                 Office &amp; Direct Channels
@@ -79,15 +80,15 @@ export default function ContactPage() {
                 </a>
               )}
             </div>
-          </div>
+          </MotionReveal>
 
-          <div className="lg:col-span-7">
+          <MotionReveal delay={0.1} className="lg:col-span-7">
             <EnquiryForm
               sourcePage="/contact"
               title="Consultation & Service Enquiry Form"
               subtitle="Fields marked * are required."
             />
-          </div>
+          </MotionReveal>
         </div>
       </section>
     </div>

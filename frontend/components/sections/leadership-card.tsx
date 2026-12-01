@@ -1,12 +1,13 @@
 import { Check, Globe, Linkedin, Mail } from "lucide-react";
 import { LeadershipMember } from "@/types";
+import { TiltCard3D } from "@/components/ui/motion-primitives";
 
 export function LeadershipCard({ leader }: { leader: LeadershipMember }) {
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-border bg-white p-7 shadow-card">
+    <TiltCard3D className="group flex flex-col justify-between rounded-2xl border border-border bg-white p-7 shadow-card transition-shadow duration-300 hover:border-teal-300 hover:shadow-card-hover">
       <div>
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-700 font-heading text-sm font-bold text-gold-300">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy-700 font-heading text-sm font-bold text-gold-300 shadow-sm">
             {leader.initials}
           </div>
           <div>
@@ -34,7 +35,7 @@ export function LeadershipCard({ leader }: { leader: LeadershipMember }) {
               href={leader.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 hover:border-teal-500"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 transition-colors hover:border-teal-500"
             >
               <Linkedin className="h-3.5 w-3.5 text-teal-600" />
               LinkedIn
@@ -45,7 +46,7 @@ export function LeadershipCard({ leader }: { leader: LeadershipMember }) {
               href={leader.portfolioUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 hover:border-teal-500"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 transition-colors hover:border-teal-500"
             >
               <Globe className="h-3.5 w-3.5 text-teal-600" />
               Portfolio
@@ -54,7 +55,7 @@ export function LeadershipCard({ leader }: { leader: LeadershipMember }) {
           {leader.email && (
             <a
               href={`mailto:${leader.email}`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 hover:border-teal-500"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-semibold text-navy-700 transition-colors hover:border-teal-500"
             >
               <Mail className="h-3.5 w-3.5 text-teal-600" />
               Email
@@ -62,6 +63,6 @@ export function LeadershipCard({ leader }: { leader: LeadershipMember }) {
           )}
         </div>
       )}
-    </div>
+    </TiltCard3D>
   );
 }

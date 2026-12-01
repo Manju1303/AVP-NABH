@@ -4,6 +4,7 @@ import { ArrowRight, Lock, ShieldAlert, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { MotionReveal } from "@/components/ui/motion-primitives";
 import { SECOND_OPINION_SPECIALTIES, SECOND_OPINION_STEPS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -39,7 +40,7 @@ export default function SecondOpinionPage() {
 
       <section className="bg-surface py-16">
         <div className="container-corporate grid items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-7">
+          <MotionReveal className="space-y-8 lg:col-span-7">
             {/* Specialities */}
             <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
               <div className="flex items-center gap-2.5">
@@ -118,16 +119,18 @@ export default function SecondOpinionPage() {
                 </p>
               </div>
             </div>
-          </div>
+          </MotionReveal>
 
-          <div id="patient-enquiry" className="lg:col-span-5">
-            <EnquiryForm
-              defaultService="Specialist Doctor Network & Second Opinion"
-              sourcePage="/second-opinion"
-              title="Patient Second Opinion Enquiry"
-              subtitle="Submit your enquiry to coordinate an independent specialist consultation."
-            />
-          </div>
+          <MotionReveal delay={0.1} className="lg:col-span-5">
+            <div id="patient-enquiry">
+              <EnquiryForm
+                defaultService="Specialist Doctor Network & Second Opinion"
+                sourcePage="/second-opinion"
+                title="Patient Second Opinion Enquiry"
+                subtitle="Submit your enquiry to coordinate an independent specialist consultation."
+              />
+            </div>
+          </MotionReveal>
         </div>
       </section>
     </div>

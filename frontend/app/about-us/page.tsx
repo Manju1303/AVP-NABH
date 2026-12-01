@@ -4,6 +4,13 @@ import { ArrowRight, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { LeadershipCard } from "@/components/sections/leadership-card";
+import {
+  HeroDepthFrame,
+  MotionReveal,
+  StaggerGrid,
+  StaggerItem,
+  TiltCard3D,
+} from "@/components/ui/motion-primitives";
 import { LEADERSHIP_TEAM } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -29,7 +36,7 @@ export default function AboutUsPage() {
       {/* Introduction & Image */}
       <section className="bg-surface py-16">
         <div className="container-corporate grid items-center gap-12 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-6">
+          <MotionReveal className="space-y-4 lg:col-span-6">
             <h2 className="font-heading text-2xl font-bold text-navy-700 sm:text-3xl">
               Integrated Healthcare Advisory &amp; Support
             </h2>
@@ -47,23 +54,25 @@ export default function AboutUsPage() {
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
               <span>Kavindapadi, Bhavani Taluk, Erode District, Tamil Nadu, India</span>
             </div>
-          </div>
+          </MotionReveal>
 
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
-              <img
-                src={`${basePath}/images/hospital-operations.jpg`}
-                alt="Hospital leadership office and clinical facility interior"
-                className="h-[280px] w-full object-cover sm:h-[340px]"
-              />
-            </div>
-          </div>
+          <MotionReveal delay={0.1} className="lg:col-span-6">
+            <HeroDepthFrame>
+              <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
+                <img
+                  src={`${basePath}/images/hospital-operations.jpg`}
+                  alt="Hospital leadership office and clinical facility interior"
+                  className="h-[280px] w-full object-cover sm:h-[340px]"
+                />
+              </div>
+            </HeroDepthFrame>
+          </MotionReveal>
         </div>
       </section>
 
       {/* Philosophy, Mission, Vision, Values */}
       <section className="border-y border-border bg-white py-16">
-        <div className="container-corporate grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+        <StaggerGrid className="container-corporate grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {[
             {
               title: "Business Philosophy",
@@ -82,30 +91,34 @@ export default function AboutUsPage() {
               text: "Integrity in representation, clinical respect, patient confidentiality, practical execution, and continuous improvement.",
             },
           ].map((block) => (
-            <div key={block.title} className="rounded-2xl border border-border bg-surface/60 p-6">
-              <div className="h-0.5 w-8 bg-gold-400" />
-              <h3 className="mt-4 font-heading text-lg font-bold text-navy-700">{block.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">{block.text}</p>
-            </div>
+            <StaggerItem key={block.title}>
+              <TiltCard3D intensity={4} className="group rounded-2xl border border-border bg-surface/60 p-6 shadow-card transition-shadow hover:border-teal-300 hover:bg-white hover:shadow-card-hover">
+                <div className="h-0.5 w-8 bg-gold-400" />
+                <h3 className="mt-4 font-heading text-lg font-bold text-navy-700">{block.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{block.text}</p>
+              </TiltCard3D>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGrid>
       </section>
 
       {/* Leadership */}
       <section className="bg-surface py-16">
         <div className="container-corporate">
-          <div className="max-w-2xl">
+          <MotionReveal className="max-w-2xl">
             <h2 className="font-heading text-3xl font-bold text-navy-700">Leadership</h2>
             <p className="mt-2 text-sm text-ink-muted sm:text-base">
               Experienced hospital quality, administration, healthcare coordination, and technology leadership.
             </p>
-          </div>
+          </MotionReveal>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {LEADERSHIP_TEAM.map((leader) => (
-              <LeadershipCard key={leader.name} leader={leader} />
+              <StaggerItem key={leader.name}>
+                <LeadershipCard leader={leader} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link

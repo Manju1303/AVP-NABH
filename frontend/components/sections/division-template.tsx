@@ -4,6 +4,7 @@ import { ServiceDivision } from "@/types";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { MotionReveal } from "@/components/ui/motion-primitives";
 
 export function DivisionTemplate({
   division,
@@ -28,13 +29,13 @@ export function DivisionTemplate({
       >
         <Link
           href="#service-enquiry"
-          className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-800"
+          className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy-800"
         >
           Request Consultation <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 hover:border-teal-500"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 transition hover:border-teal-500"
         >
           All Service Divisions
         </Link>
@@ -42,7 +43,7 @@ export function DivisionTemplate({
 
       <section className="bg-surface py-14 lg:py-20">
         <div className="container-corporate grid gap-10 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-7">
+          <MotionReveal className="space-y-8 lg:col-span-7">
             <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
               <h2 className="font-heading text-2xl font-bold text-navy-700">
                 Scope of Services
@@ -65,16 +66,18 @@ export function DivisionTemplate({
                 <p>{division.disclaimer}</p>
               </div>
             )}
-          </div>
+          </MotionReveal>
 
-          <div id="service-enquiry" className="lg:col-span-5">
-            <EnquiryForm
-              defaultService={division.title}
-              sourcePage={division.href}
-              title={`Enquire: ${division.shortTitle}`}
-              subtitle="Provide your facility details and our team will respond promptly."
-            />
-          </div>
+          <MotionReveal delay={0.1} className="lg:col-span-5">
+            <div id="service-enquiry">
+              <EnquiryForm
+                defaultService={division.title}
+                sourcePage={division.href}
+                title={`Enquire: ${division.shortTitle}`}
+                subtitle="Provide your facility details and our team will respond promptly."
+              />
+            </div>
+          </MotionReveal>
         </div>
       </section>
     </div>

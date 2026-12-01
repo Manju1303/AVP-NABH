@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Globe, Linkedin, Mail } from "lucide-react";
 import { DivisionTemplate } from "@/components/sections/division-template";
+import { HeroDepthFrame, TiltCard3D } from "@/components/ui/motion-primitives";
 import { LEADERSHIP_TEAM, NINE_SERVICES } from "@/lib/site-data";
 
 export const metadata: Metadata = {
@@ -16,16 +17,18 @@ export default function ItSolutionsPage() {
 
   return (
     <DivisionTemplate division={NINE_SERVICES[4]}>
-      <div className="overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-card">
-        <img
-          src={`${basePath}/images/healthcare-tech.jpg`}
-          alt="Modern healthcare technology and clinical workflow analytics setup"
-          className="h-64 w-full rounded-xl object-cover sm:h-72"
-        />
-      </div>
+      <HeroDepthFrame>
+        <div className="overflow-hidden rounded-2xl border border-border bg-white p-2 shadow-card">
+          <img
+            src={`${basePath}/images/healthcare-tech.jpg`}
+            alt="Modern healthcare technology and clinical workflow analytics setup"
+            className="h-64 w-full rounded-xl object-cover sm:h-72"
+          />
+        </div>
+      </HeroDepthFrame>
 
       {techHead && (
-        <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
+        <TiltCard3D intensity={4} className="group rounded-2xl border border-border bg-white p-7 shadow-card transition-shadow hover:border-teal-300 hover:shadow-card-hover">
           <p className="text-xs font-semibold uppercase tracking-wider text-teal-600">
             Division Leadership
           </p>
@@ -72,7 +75,7 @@ export default function ItSolutionsPage() {
               </a>
             )}
           </div>
-        </div>
+        </TiltCard3D>
       )}
     </DivisionTemplate>
   );
