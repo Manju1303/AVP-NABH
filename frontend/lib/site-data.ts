@@ -284,8 +284,8 @@ export const SECOND_OPINION_STEPS = [
 
 export const LEADERSHIP_TEAM: LeadershipMember[] = [
   {
-    initials: "XP",
-    name: "Dr. X. Pooranachandran",
+    initials: "MP",
+    name: "M. Pooranachandran",
     role: "Managing Director",
     focus:
       "Leads hospital administration advisory, business development, insurance management coordination, clinical service delivery alignment, and NABH compliance coordination.",
