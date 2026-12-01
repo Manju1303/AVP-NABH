@@ -1,138 +1,164 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { PageHeader } from "@/components/layout/page-header";
 import { LeadershipCard } from "@/components/sections/leadership-card";
-import {
-  HeroDepthFrame,
-  MotionReveal,
-  StaggerGrid,
-  StaggerItem,
-  TiltCard3D,
-} from "@/components/ui/motion-primitives";
-import { LEADERSHIP_TEAM } from "@/lib/site-data";
+import { MotionReveal, StaggerGrid, StaggerItem } from "@/components/ui/motion-primitives";
+import { HOW_WE_WORK_STEPS, LEADERSHIP_TEAM } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "About AVP DigiCare Consulting Services — leadership, philosophy, mission, vision, and integrated healthcare consulting and technology approach.",
+    "About AVP DigiCare Consulting Services — philosophy, leadership team, integrated healthcare consulting and technology approach.",
   alternates: { canonical: "/about-us" },
 };
+
+const PHILOSOPHY_PILLARS = [
+  {
+    title: "Philosophy",
+    text: "Clinical quality, compliant administration, and modern software systems should work together rather than in disconnected vendor silos.",
+  },
+  {
+    title: "Mission",
+    text: "Equip hospitals, nursing homes, clinics, and diagnostic centres with practical frameworks for safety, accreditation, empanelment, and growth.",
+  },
+  {
+    title: "Vision",
+    text: "Serve as a trusted multidisciplinary partner connecting healthcare institutions with dependable operations and clinical specialist clarity.",
+  },
+  {
+    title: "Standards",
+    text: "Ethical representation, strict medical confidentiality, transparent workflows, and continuous measurable improvement.",
+  },
+];
 
 export default function AboutUsPage() {
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
   return (
-    <div>
+    <div className="bg-brand-warm text-ink">
       <Breadcrumbs items={[{ label: "About Us" }]} />
 
       <PageHeader
-        kicker="About AVP DigiCare Consulting Services"
-        title="Your Complete Partner in Healthcare Excellence."
-        description="Consulting. Empanelment. Technology. Specialist Medical Support — unified for hospitals, nursing homes, clinics, and diagnostic centres."
+        kicker="About AVP DigiCare"
+        title="Bringing Healthcare Expertise and Technology Together."
+        description="Your complete partner in healthcare consulting, hospital empanelment, operational management, HealthTech solutions, and independent specialist second opinions."
       />
 
-      {/* Introduction & Image */}
-      <section className="bg-surface py-16">
+      {/* Company Overview */}
+      <section className="bg-white py-16">
         <div className="container-corporate grid items-center gap-12 lg:grid-cols-12">
           <MotionReveal className="space-y-4 lg:col-span-6">
-            <h2 className="font-heading text-2xl font-bold text-navy-700 sm:text-3xl">
-              Integrated Healthcare Advisory &amp; Support
+            <h2 className="font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+              Complete Healthcare Consulting, Support &amp; Solutions
             </h2>
-            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              AVP DigiCare Consulting Services partners with healthcare organisations across
-              accreditation, insurance empanelment, hospital management, operational support,
-              digital transformation, and specialist second-opinion coordination.
+            <p className="text-sm leading-relaxed text-ink-subtle sm:text-base">
+              AVP DigiCare Consulting Services works with multispeciality hospitals, small and
+              medium hospitals, nursing homes, clinics, and diagnostic centres across quality,
+              insurance readiness, hospital operations, training, signage, digital growth, and
+              healthcare software engineering.
             </p>
-            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              Headquartered in Kavindapadi (Bhavani Taluk, Erode District, Tamil Nadu), we combine
-              practical hospital floor understanding with structured compliance and modern software
-              systems.
+            <p className="text-sm leading-relaxed text-ink-subtle sm:text-base">
+              Operating from Kavindapadi (Bhavani Taluk, Erode District, Tamil Nadu), our
+              multidisciplinary team bridges hospital floor reality with structured governance and
+              purpose-built technology.
             </p>
-            <div className="flex items-start gap-2.5 pt-2 text-sm text-navy-700">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+            <div className="flex items-start gap-2.5 pt-2 text-sm font-medium text-brand-deep">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" />
               <span>Kavindapadi, Bhavani Taluk, Erode District, Tamil Nadu, India</span>
             </div>
           </MotionReveal>
 
-          <MotionReveal delay={0.1} className="lg:col-span-6">
-            <HeroDepthFrame>
-              <div className="overflow-hidden rounded-2xl border border-border bg-white shadow-card">
-                <img
-                  src={`${basePath}/images/hospital-operations.jpg`}
-                  alt="Hospital leadership office and clinical facility interior"
-                  className="h-[280px] w-full object-cover sm:h-[340px]"
-                />
-              </div>
-            </HeroDepthFrame>
+          <MotionReveal delay={0.08} className="lg:col-span-6">
+            <div className="overflow-hidden rounded-3xl border border-border bg-brand-warm p-2.5 shadow-card">
+              <img
+                src={`${basePath}/images/hospital-operations.jpg`}
+                alt="Hospital executive consulting and clinical administration interior"
+                className="h-[280px] w-full rounded-2xl object-cover sm:h-[340px]"
+              />
+            </div>
           </MotionReveal>
         </div>
       </section>
 
-      {/* Philosophy, Mission, Vision, Values */}
-      <section className="border-y border-border bg-white py-16">
-        <StaggerGrid className="container-corporate grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              title: "Business Philosophy",
-              text: "Clinical quality, compliant administration, and usable technology must work together rather than in disconnected silos.",
-            },
-            {
-              title: "Mission",
-              text: "Equip hospitals and clinics with practical systems for patient safety, regulatory compliance, empanelment readiness, and sustainable growth.",
-            },
-            {
-              title: "Vision",
-              text: "Become a trusted multi-disciplinary partner enabling dependable healthcare operations and informed specialist medical clarity.",
-            },
-            {
-              title: "Core Values",
-              text: "Integrity in representation, clinical respect, patient confidentiality, practical execution, and continuous improvement.",
-            },
-          ].map((block) => (
-            <StaggerItem key={block.title}>
-              <TiltCard3D intensity={4} className="group rounded-2xl border border-border bg-surface/60 p-6 shadow-card transition-shadow hover:border-teal-300 hover:bg-white hover:shadow-card-hover">
-                <div className="h-0.5 w-8 bg-gold-400" />
-                <h3 className="mt-4 font-heading text-lg font-bold text-navy-700">{block.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{block.text}</p>
-              </TiltCard3D>
-            </StaggerItem>
-          ))}
-        </StaggerGrid>
+      {/* Philosophy, Mission, Vision, Standards */}
+      <section className="border-y border-border bg-brand-warm py-16">
+        <div className="container-corporate">
+          <StaggerGrid className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {PHILOSOPHY_PILLARS.map((item) => (
+              <StaggerItem key={item.title}>
+                <div className="h-full rounded-2xl border border-border bg-white p-6 shadow-soft transition-colors hover:border-brand-teal/40">
+                  <CheckCircle2 className="h-5 w-5 text-brand-teal" />
+                  <h3 className="mt-4 font-heading text-lg font-bold text-ink">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{item.text}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGrid>
+        </div>
       </section>
 
-      {/* Leadership */}
-      <section className="bg-surface py-16">
+      {/* Leadership Team */}
+      <section className="bg-white py-16">
         <div className="container-corporate">
           <MotionReveal className="max-w-2xl">
-            <h2 className="font-heading text-3xl font-bold text-navy-700">Leadership</h2>
-            <p className="mt-2 text-sm text-ink-muted sm:text-base">
-              Experienced hospital quality, administration, healthcare coordination, and technology leadership.
+            <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">
+              Leadership
+            </p>
+            <h2 className="mt-2 font-heading text-3xl font-extrabold text-ink">
+              Meet the People Behind AVP DigiCare
+            </h2>
+            <p className="mt-2 text-sm text-ink-subtle">
+              Combined stewardship in hospital administration, clinical coordination, and HealthTech
+              engineering.
             </p>
           </MotionReveal>
 
-          <StaggerGrid className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <StaggerGrid className="mt-10 grid gap-6 md:grid-cols-3">
             {LEADERSHIP_TEAM.map((leader) => (
               <StaggerItem key={leader.name}>
                 <LeadershipCard leader={leader} />
               </StaggerItem>
             ))}
           </StaggerGrid>
+        </div>
+      </section>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+      {/* How We Work */}
+      <section className="border-t border-border bg-brand-soft/40 py-16">
+        <div className="container-corporate">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-brand-teal">
+                How We Work
+              </p>
+              <h2 className="mt-2 font-heading text-2xl font-extrabold text-ink sm:text-3xl">
+                Four-Stage Execution Model
+              </h2>
+            </div>
             <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-800"
+              href="/contact#enquiry"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-deep px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-teal"
             >
-              Explore Our Services <ArrowRight className="h-4 w-4" />
+              Book a Consultation
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/contact#consultation"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 hover:border-teal-500"
-            >
-              Talk to Our Team
-            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {HOW_WE_WORK_STEPS.map((step) => (
+              <div
+                key={step.step}
+                className="rounded-2xl border border-border bg-white p-6 shadow-soft"
+              >
+                <span className="font-heading text-sm font-extrabold text-brand-teal">
+                  {step.step}
+                </span>
+                <h3 className="mt-2 font-heading text-lg font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-subtle">{step.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
