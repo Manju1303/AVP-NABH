@@ -1,222 +1,267 @@
-import { BlogPostItem, DivisionItem, ProjectItem, PublicSettings } from "@/types";
+import { EngagementScope, LeadershipMember, PublicSettings, ServiceDivision } from "@/types";
 
 export const DEFAULT_PUBLIC_SETTINGS: PublicSettings = {
   business_name: "AVP DigiCare Consulting Services",
   brand_name: "AVP DigiCare",
-  tagline: "Healthcare Excellence. Technology. Better Patient Care.",
+  tagline: "Your Complete Partner in Healthcare Excellence.",
   primary_phone: "",
-  secondary_phone: "",
   whatsapp_number: "",
   contact_email: "avpdigicare@gmail.com",
   office_address: "Kavindapadi, Bhavani Taluk, Erode District, Tamil Nadu, India",
-  telemedicine_enabled: false,
-  payments_enabled: false,
-  phone_verified: false,
 };
 
-export const LEADERSHIP_TEAM = [
+export const NINE_SERVICES: ServiceDivision[] = [
   {
-    name: "Dr. X. Pooranachandran",
-    role: "Managing Director",
-    experienceSummary:
-      "Nearly 14 years of experience across hospital administration, business development, insurance management, and clinical service delivery.",
-    highlights: [
-      "Served as NABH Coordinator assessing hospital compliance against applicable NABH standards for initial accreditation and renewal readiness.",
-      "Leads healthcare strategy, hospital operations alignment, and digital transformation initiatives for clinics and multi-speciality hospitals.",
-    ],
-    linkedinUrl: "https://in.linkedin.com/in/pooranachandran-ms",
-  },
-  {
-    name: "Dr. Pushpalatha",
-    role: "Managing Partner",
-    experienceSummary:
-      "15 years of dedicated experience as a Hospital Quality & NABH Head specializing in healthcare accreditation, regulatory compliance, and quality management.",
-    highlights: [
-      "Proven experience implementing NABH standards, patient safety protocols, internal audits, SOP documentation, and staff training programmes.",
-      "Guides hospital leadership teams through continuous quality improvement and assessment preparedness.",
-    ],
-    linkedinUrl: "",
-  },
-];
-
-export const EIGHT_DIVISIONS: DivisionItem[] = [
-  {
-    slug: "nabh-accreditation",
     number: "01",
-    title: "NABH Accreditation & Quality Consulting",
-    shortTitle: "NABH Accreditation",
+    slug: "nabh-accreditation",
+    category: "Healthcare Consulting",
+    title: "Hospital Accreditation & Quality Consulting",
+    shortTitle: "Accreditation & Quality",
     href: "/nabh-accreditation",
     summary:
-      "Structured advisory for Entry-Level, Pre-Entry, SHCO, and Full NABH programmes—covering gap assessment, SOP documentation, internal audits, and staff readiness.",
+      "Structured advisory for NABH, Pre-Entry, NABL, and QCI quality preparedness—covering gap assessments, SOP implementation, audits, and patient safety.",
     icon: "ShieldCheck",
-    highlights: [
-      "Full NABH, Entry-Level (Pre-NABH), SHCO (under 50 beds) & Clinic programme guidance",
-      "Baseline gap analysis against current applicable NABH & QCI standards",
-      "Quality manual, departmental SOPs, policies, forms, registers & quality indicators",
-      "Committees, credentialing setup, staff training, mock audits & NC closure support",
-    ],
-    deliverables: [
-      "Programme Selection & Baseline Gap Analysis Report",
-      "Customized Quality Manual, Policy Manuals & Departmental SOPs",
-      "Quality Indicator Tracking, Committees & Credentialing Files",
-      "Staff Training, Mock Assessment & Non-Conformity Closure Support",
+    offerings: [
+      "NABH Accreditation Support",
+      "NABH Pre-Entry and Entry-Level Support",
+      "NABH Documentation and Implementation",
+      "Hospital Quality Management Systems",
+      "QCI Certification Support",
+      "NABL Accreditation Support",
+      "Internal Audits & Mock Assessments",
+      "Hospital Gap Assessments",
+      "Patient Safety & Infection Control",
+      "Quality Improvement & Standard Operating Procedures",
+      "Staff Training and Compliance Preparation",
     ],
     disclaimer:
-      "AVP DigiCare Consulting Services provides independent quality and accreditation preparedness advisory based on current applicable NABH standards. We are not affiliated with NABH and do not guarantee accreditation outcomes.",
+      "AVP DigiCare Consulting Services provides independent quality advisory. We are not affiliated with NABH, NABL, or QCI and do not guarantee certification outcomes.",
   },
   {
-    slug: "hospital-management",
     number: "02",
+    slug: "insurance-empanelment",
+    category: "Healthcare Consulting",
+    title: "Hospital Empanelment & Insurance Consulting",
+    shortTitle: "Empanelment & Insurance",
+    href: "/insurance-empanelment",
+    summary:
+      "End-to-end empanelment readiness and documentation assistance across TPAs, health insurers, government schemes, GIPSA/GIC panels, and ROHINI registration.",
+    icon: "FileCheck2",
+    offerings: [
+      "TPA Empanelment (Medi Assist, MDIndia, Paramount, FHPL, Vidal, Raksha, MedSave, Alankit & others)",
+      "Insurance Company Empanelment (Star Health, PSU & private insurers)",
+      "Government & Institutional Schemes (PM-JAY, CGHS, ECHS, ESIC, DGHS, DGEHS, GIC & GIPSA)",
+      "ROHINI Registration & Hospital Registration Guidance",
+      "Eligibility Assessment, Application Preparation & Submission Assistance",
+      "Inspection Preparation, Empanelment Renewal & Claims Process Guidance",
+    ],
+    disclaimer:
+      "Empanelment approvals depend solely on the respective insurer, TPA, or scheme authority. AVP DigiCare does not imply official partnerships or guaranteed panel approval.",
+  },
+  {
+    number: "03",
+    slug: "hospital-management",
+    category: "Healthcare Consulting",
     title: "Hospital Management Consulting",
     shortTitle: "Hospital Management",
     href: "/hospital-management",
     summary:
-      "End-to-end hospital operational management, strategic planning, department workflow optimisation, and performance analytics for sustainable clinical delivery.",
+      "Practical planning, workflow optimisation, workforce management, and performance analysis to help hospitals operate reliably and grow sustainably.",
     icon: "Building2",
-    highlights: [
-      "Hospital operational management & strategic growth planning",
-      "OPD, IPD, OT, ICU, and diagnostic department workflow optimisation",
-      "HR and workforce capacity planning",
-      "Continuous process improvement & hospital performance analysis",
-    ],
-    deliverables: [
-      "Operational Diagnostic & Bottleneck Review",
-      "Departmental SLA & Patient Flow Redesign",
-      "Executive KPI & Bed-Utilisation Reporting Framework",
+    offerings: [
+      "Hospital Setup and Planning Support",
+      "Hospital Operations Consulting & Operational Management",
+      "Workflow Optimisation & Department Coordination",
+      "Human Resource Planning & Staff Management",
+      "Administrative Consulting & Process Improvement",
+      "Performance Analysis, Operational Efficiency & Growth Strategy",
     ],
   },
   {
-    slug: "insurance-empanelment",
-    number: "03",
-    title: "Insurance & Empanelment Services",
-    shortTitle: "Insurance & Empanelment",
-    href: "/insurance-empanelment",
-    summary:
-      "Hospital insurance desk setup, TPA and insurer empanelment documentation assistance, claims coordination guidance, and authorised insurance consultation.",
-    icon: "FileCheck2",
-    highlights: [
-      "ROHINI Registration & GIPSA PPN / GIC panel empanelment documentation",
-      "TPA empanelment (Medi Assist, FHPL, MD India, Paramount, Vipul Medcorp & more)",
-      "Private & PSU insurer empanelment (Star, HDFC Ergo, ICICI Lombard, New India, etc.)",
-      "Government scheme empanelment (AB PM-JAY, CMCHIS, CGHS, ECHS, ESIC, DGHS) & claims desk SOPs",
-    ],
-    deliverables: [
-      "ROHINI & Insurer / TPA Empanelment Dossier",
-      "Hospital Insurance Desk & Pre-Authorisation SOPs",
-      "Government Scheme Inspection & Compliance Checklist",
-      "Claims Audit, Tariff Review & Renewal Support Framework",
-    ],
-  },
-  {
-    slug: "healthcare-digital-marketing",
     number: "04",
-    title: "Healthcare Digital Marketing",
-    shortTitle: "Healthcare Digital Marketing",
-    href: "/healthcare-digital-marketing",
+    slug: "hospital-support",
+    category: "Hospital Support",
+    title: "Hospital Support & Integrated Solutions",
+    shortTitle: "Integrated Hospital Support",
+    href: "/hospital-support",
+    headline: "Complete Support for Every Stage of Hospital Operations.",
     summary:
-      "Ethical healthcare website development, medical SEO, Google Ads, hospital branding, and patient education campaigns built for trust and visibility.",
-    icon: "Megaphone",
-    highlights: [
-      "Accessible, patient-first hospital & clinic website development",
-      "Local and specialty search engine optimisation (SEO)",
-      "Ethical Google Ads, social media management & hospital branding",
-      "Patient engagement campaigns & marketing performance analytics",
-    ],
-    deliverables: [
-      "Healthcare Brand & Website Architecture",
-      "Local Search & Google Business Profile Optimisation",
-      "Monthly Patient Outreach & Analytics Reports",
+      "Coordinated operational, compliance, infrastructure, and staffing assistance designed to keep clinical teams focused on patient care.",
+    icon: "Layers",
+    offerings: [
+      "Hospital Documentation Assistance",
+      "Hospital Registration and Compliance Guidance",
+      "Hospital Infrastructure & Department Setup Support",
+      "Hospital Signage, Wayfinding, Safety & Information Signage",
+      "Biomedical Waste Management Coordination",
+      "Fire and Safety Compliance Coordination",
+      "Hospital Staff Recruitment Assistance & Staff Training",
+      "Quality Awareness Programmes, Administrative Support & Hospital Branding",
     ],
   },
   {
-    slug: "it-solutions",
     number: "05",
+    slug: "it-solutions",
+    category: "Technology & Growth",
     title: "IT Solutions & Healthcare Technology",
     shortTitle: "IT Solutions",
     href: "/it-solutions",
     summary:
-      "Hospital Management Systems (HMS), ERP, EMR/EHR integrations, custom web/mobile apps, AI workflow automation, analytics dashboards, and cloud infrastructure.",
+      "Modern hospital software, ERP, EMR/EHR integration, custom web and mobile applications, cloud infrastructure, analytics, and practical workflow automation.",
     icon: "Cpu",
-    highlights: [
-      "Hospital Management Systems (HMS), Hospital ERP & billing software",
-      "EMR/EHR integrations, appointment systems & telemedicine integration",
-      "Custom web & mobile app development, AI chatbots & workflow automation",
-      "Clinical data analytics dashboards, cloud infrastructure & IT support",
-    ],
-    deliverables: [
-      "HMS / ERP Architecture & Implementation Support",
-      "Custom Patient / Operations Web & Mobile Portals",
-      "Secure Cloud Deployment & Hospital Networking Blueprint",
-    ],
-  },
-  {
-    slug: "second-opinion",
-    number: "06",
-    title: "Second Opinion & Specialist Doctor Network",
-    shortTitle: "Second Opinion",
-    href: "/second-opinion",
-    summary:
-      "A structured specialist medical consultation platform connecting patients with verified, registered medical practitioners for independent second opinions.",
-    icon: "Stethoscope",
-    highlights: [
-      "Verified specialist doctor directory with medical registration review",
-      "Secure patient accounts, medical report uploads & informed consent",
-      "Structured appointment requests, consultation tracking & opinion delivery",
-      "10 core specialties including Cardiology, Neurology, Oncology & more",
-    ],
-    deliverables: [
-      "Independent Clinical Second-Opinion Report by Registered Specialists",
-      "Encrypted Medical Document Storage & Consent Audit Trail",
-      "Structured Consultation Scheduling & Follow-Up Status Tracking",
+    offerings: [
+      "Hospital Management Systems (HMS) & Hospital ERP Solutions",
+      "Appointment Management, Billing & Administration Systems",
+      "EMR/EHR Integration & Telemedicine Technology Integration",
+      "Custom Hospital Software, Website & Mobile App Development",
+      "Healthcare Digital Transformation & AI-Powered Automation",
+      "Healthcare Chatbots & Data Analytics Reporting",
+      "Cloud Infrastructure, Networking Solutions & IT Support",
     ],
     disclaimer:
-      "Medical opinions are provided exclusively by qualified, registered medical practitioners exercising independent clinical judgement. AI-generated content is never presented as a doctor's medical opinion. Live teleconsultations operate only once clinical workflows, doctor verification, and regulatory approvals are confirmed.",
+      "Technology modules and integrations are scoped specifically to each hospital's infrastructure and verified operational requirements.",
   },
   {
-    slug: "hospital-training-hr",
+    number: "06",
+    slug: "healthcare-digital-marketing",
+    category: "Technology & Growth",
+    title: "Healthcare Digital Marketing",
+    shortTitle: "Digital Marketing",
+    href: "/healthcare-digital-marketing",
+    summary:
+      "Ethical hospital branding, accessible website development, medical SEO, Google Business Profile management, and patient engagement campaigns.",
+    icon: "Megaphone",
+    offerings: [
+      "Healthcare Website Development",
+      "Search Engine Optimisation (SEO)",
+      "Google Business Profile Management",
+      "Social Media Management & Google Ads",
+      "Hospital Branding & Digital Patient Engagement",
+      "Online Reputation Management & Healthcare Content Strategy",
+    ],
+  },
+  {
     number: "07",
-    title: "Hospital Training & HR Solutions",
-    shortTitle: "Hospital Training & HR",
+    slug: "hospital-training-hr",
+    category: "Hospital Support",
+    title: "Hospital Training & HR",
+    shortTitle: "Training & HR",
     href: "/hospital-training-hr",
     summary:
-      "Healthcare staff recruitment assistance, NABH awareness workshops, patient safety training, quality management capacity building, and HR process design.",
+      "Structured NABH awareness, patient safety, quality training, recruitment assistance, and healthcare HR process development for hospital teams.",
     icon: "GraduationCap",
-    highlights: [
-      "Clinical & non-clinical hospital recruitment assistance",
-      "NABH awareness, infection control & patient safety training",
-      "Quality management & internal auditor training programmes",
-      "HR policy manuals, credentialing files & workforce retention planning",
-    ],
-    deliverables: [
-      "Role-Based Staff Training Calendar & Competency Matrices",
-      "HR Credentialing & Induction Documentation Kit",
-      "Departmental Assessment & Refresher Workshops",
+    offerings: [
+      "NABH Awareness Training & Hospital Quality Training",
+      "Patient Safety Training & Staff Development",
+      "HR Process Development & Recruitment Assistance",
+      "Hospital Administration Training & Professional Development",
     ],
   },
   {
-    slug: "hospital-signage",
     number: "08",
+    slug: "hospital-signage",
+    category: "Hospital Support",
     title: "Hospital Signage & Infrastructure",
-    shortTitle: "Hospital Signage",
+    shortTitle: "Signage & Infrastructure",
     href: "/hospital-signage",
     summary:
-      "Patient-friendly hospital wayfinding systems, department identification, statutory safety signage, quality displays, and infrastructure branding planning.",
+      "Clear hospital wayfinding, department identification, statutory safety signage, patient information displays, and facility branding support.",
     icon: "Signpost",
-    highlights: [
-      "Multilingual hospital wayfinding & patient flow signage planning",
-      "Department identification, emergency exit & hazard safety signage",
-      "Patient rights, quality charter & statutory information displays",
-      "Cohesive hospital branding & facility infrastructure layout advisory",
+    offerings: [
+      "Hospital Wayfinding & Directional Signage",
+      "Department Identification",
+      "Safety Signage & Quality and Compliance Signage",
+      "Patient Information Signage",
+      "Hospital Branding & Infrastructure Planning Support",
     ],
-    deliverables: [
-      "Facility Wayfinding Audit & Zone Signage Map",
-      "NABH-Aligned Safety & Patient Rights Display Specification",
-      "Brand-Consistent Signage & Interior Graphics Guide",
+  },
+  {
+    number: "09",
+    slug: "second-opinion",
+    category: "Specialist Network",
+    title: "Specialist Doctor Network & Second Opinion",
+    shortTitle: "Second Opinion",
+    href: "/second-opinion",
+    headline: "Expert Medical Opinions. Greater Clarity. Better-Informed Decisions.",
+    summary:
+      "Connect with qualified medical specialists for independent reviews of diagnoses, medical reports and treatment options through AVP DigiCare's specialist doctor network.",
+    icon: "Stethoscope",
+    offerings: [
+      "Independent specialist clinical review of diagnoses and reports",
+      "Multi-speciality medical opinion coordination",
+      "Secure medical report sharing and privacy safeguards",
+      "Informed consent and Indian telemedicine compliance protocols",
+    ],
+    disclaimer:
+      "AVP DigiCare is not itself a medical practitioner. Specialist opinions are provided solely by qualified, credential-verified doctors and are not intended for emergency care.",
+  },
+];
+
+export const EMPANELMENT_GROUPS = [
+  {
+    id: "tpa",
+    title: "A. TPA Empanelment",
+    summary: "Structured dossier preparation and coordination for Third Party Administrator panels.",
+    items: [
+      "Medi Assist",
+      "MDIndia",
+      "Paramount Health Services",
+      "FHPL (Family Health Plan Insurance TPA)",
+      "Vidal Health",
+      "Raksha TPA",
+      "MedSave",
+      "Alankit",
+      "Other applicable TPAs",
+    ],
+  },
+  {
+    id: "insurance",
+    title: "B. Insurance Company Empanelment",
+    summary: "Documentation and eligibility readiness for public and private health insurers.",
+    items: [
+      "Star Health",
+      "New India Assurance",
+      "United India Insurance",
+      "National Insurance",
+      "Oriental Insurance",
+      "HDFC ERGO",
+      "ICICI Lombard",
+      "Bajaj Allianz",
+      "Tata AIG",
+      "Aditya Birla Health Insurance",
+      "Other applicable insurance providers",
+    ],
+  },
+  {
+    id: "government",
+    title: "C. Government & Institutional Schemes",
+    summary: "Application preparation and compliance readiness for public and institutional panels.",
+    items: [
+      "Ayushman Bharat PM-JAY",
+      "CGHS (Central Government Health Scheme)",
+      "ECHS (Ex-Servicemen Contributory Health Scheme)",
+      "ESIC (Employees' State Insurance Corporation)",
+      "DGHS",
+      "DGEHS (where applicable)",
+      "GIC and GIPSA Panels",
+    ],
+  },
+  {
+    id: "registration",
+    title: "D. Registration & Documentation",
+    summary: "End-to-end file assembly, inspection readiness, renewals, and claims desk guidance.",
+    items: [
+      "ROHINI Registration Assistance",
+      "Hospital Registration Guidance",
+      "Empanelment Documentation & Application Preparation",
+      "Eligibility Assessment & Application Submission Assistance",
+      "Inspection Preparation & Empanelment Renewal Support",
+      "Claims Process Guidance & Insurance Coordination",
     ],
   },
 ];
 
-export const MEDICAL_SPECIALTIES = [
+export const SECOND_OPINION_SPECIALTIES = [
   "General Medicine",
   "Cardiology",
   "Neurology",
@@ -229,467 +274,130 @@ export const MEDICAL_SPECIALTIES = [
   "Gynaecology",
 ];
 
-export const EMPANELMENT_DIRECTORY = {
-  accreditationServices: [
-    "Full NABH Accreditation Support",
-    "NABH Pre-Entry / Entry-Level Certification",
-    "NABH Small Healthcare Organisation (SHCO) Standards",
-    "NABH Standards for Clinics & Group Practices",
-    "QCI Quality Readiness Support",
-    "Ayushman Bharat Quality Certification Support",
-  ],
-  governmentSchemesAndRegistrations: [
-    "ROHINI Registration (IIB Hospital Registry)",
-    "Ayushman Bharat PM-JAY Empanelment",
-    "Chief Minister's Comprehensive Health Insurance Scheme (CMCHIS — Tamil Nadu)",
-    "Tamil Nadu Government Employees Health Scheme",
-    "CGHS Empanelment (Central Government Health Scheme)",
-    "ECHS Empanelment (Ex-Servicemen Contributory Health Scheme)",
-    "ESIC Empanelment (Employees' State Insurance Corporation)",
-    "DGHS / DGEHS Empanelment",
-  ],
-  insurersAndPanels: [
-    "GIPSA PPN Empanelment",
-    "General Insurance Council (GIC) Empanelment",
-    "Oriental Insurance",
-    "New India Assurance",
-    "National Insurance",
-    "United India Insurance",
-    "Star Health Insurance",
-    "Bajaj Allianz Health Insurance",
-    "Care / Religare Health Insurance",
-    "Aditya Birla Health Insurance",
-    "Future Generali Insurance",
-    "HDFC Ergo Insurance",
-    "ICICI Lombard Health Insurance",
-    "IFFCO Tokio General Insurance",
-    "Kotak Mahindra General Insurance",
-    "Niva Bupa (Max Bupa) Health Insurance",
-    "Reliance Health Insurance",
-    "SBI General Insurance",
-    "Tata AIG General Insurance",
-    "Universal Sompo Insurance",
-    "Acko General Insurance",
-    "Liberty General Insurance",
-  ],
-  tpas: [
-    "Medi Assist India TPA",
-    "Family Health Plan Insurance TPA (FHPL)",
-    "MD India Health Insurance TPA",
-    "Paramount Health Services TPA",
-    "Vipul Medcorp Insurance TPA",
-    "East West Assist TPA",
-    "Alankit Health Care TPA",
-    "MedSave Health Insurance TPA",
-    "Park Mediclaim TPA",
-    "Raksha Health Insurance TPA",
-    "Medicare TPA Services",
-    "Safeway Insurance TPA",
-    "Sunrise Medicorp TPA",
-    "United Health Care Parekh India",
-  ],
-  documentsRequired: [
-    "Hospital / clinic registration certificate",
-    "Organisation chart and defined scope of services",
-    "Doctor and nursing / paramedical staff credentials",
-    "Statutory licences and NOCs (Fire, Pollution / BMW, AERB where applicable)",
-    "Medical equipment list and preventive maintenance / calibration logs",
-    "Existing policies, SOPs, and department registers",
-    "Infection control and patient safety audit records",
-    "Monthly quality indicator tracking sheets",
-  ],
-  workflowSteps: [
-    {
-      step: "01",
-      title: "Eligibility & Baseline Review",
-      desc: "Review hospital registration, bed strength, clinical specialities, and ROHINI / statutory readiness.",
-    },
-    {
-      step: "02",
-      title: "Document Gap Analysis",
-      desc: "Deliver one clear checklist and prepare, format, and verify every required policy and annexure.",
-    },
-    {
-      step: "03",
-      title: "Application & Portal Filing",
-      desc: "Assist with structured online and offline portal submissions with accurate supporting annexures.",
-    },
-    {
-      step: "04",
-      title: "Inspection Readiness",
-      desc: "Align signage, registers, fire & biomedical compliance, and staff briefing prior to site visits.",
-    },
-    {
-      step: "05",
-      title: "Assessment Follow-Up",
-      desc: "Coordinate query responses, non-conformity closures, and documentation clarifications.",
-    },
-    {
-      step: "06",
-      title: "Post-Approval Operations",
-      desc: "Support tariff structuring, insurance desk claims training, renewals, and ongoing compliance.",
-    },
-  ],
-};
+export const SECOND_OPINION_STEPS = [
+  { step: "01", title: "Submit Your Medical Enquiry", desc: "Share your specialty requirement and preferred consultation details." },
+  { step: "02", title: "Connect With a Relevant Specialist", desc: "Our coordination team routes your case to a verified specialist once onboarded." },
+  { step: "03", title: "Share Medical Reports Securely", desc: "Diagnostic summaries and imaging are exchanged through private, consent-backed channels." },
+  { step: "04", title: "Specialist Reviews Your Case", desc: "A qualified, registered clinician exercises independent judgement on your records." },
+  { step: "05", title: "Receive an Independent Medical Opinion", desc: "Review clear clinical guidance to support informed discussions with your treating doctor." },
+];
 
-export const CONSULTING_PROCESS = [
+export const LEADERSHIP_TEAM: LeadershipMember[] = [
+  {
+    initials: "XP",
+    name: "Dr. X. Pooranachandran",
+    role: "Managing Director",
+    focus:
+      "Leads hospital administration advisory, business development, insurance management coordination, clinical service delivery alignment, and NABH compliance coordination.",
+    highlights: [
+      "Hospital administration and operational workflow structuring",
+      "NABH coordinator experience supporting initial accreditation and renewal readiness",
+      "Insurance management and integrated healthcare technology alignment",
+    ],
+    linkedinUrl: "https://in.linkedin.com/in/pooranachandran-ms",
+  },
+  {
+    initials: "PL",
+    name: "Dr. Pushpalatha",
+    role: "Managing Partner",
+    focus:
+      "Guides hospital quality systems, NABH standard implementation, patient safety protocols, internal audits, SOP documentation, and healthcare staff training.",
+    highlights: [
+      "Hospital quality management and NABH compliance implementation",
+      "Patient safety protocols, internal audits, and SOP standardisation",
+      "Staff training and continuous process improvement leadership",
+    ],
+  },
+];
+
+export const WHY_AVP_DIFFERENTIATORS = [
+  {
+    title: "Comprehensive Healthcare Services",
+    description:
+      "Nine integrated divisions covering accreditation, empanelment, operations, technology, staffing, and specialist medical opinions.",
+  },
+  {
+    title: "Healthcare-Focused Consulting",
+    description:
+      "Advisory shaped specifically for hospitals, nursing homes, clinics, and diagnostic centres rather than generic business templates.",
+  },
+  {
+    title: "Integrated Support Solutions",
+    description:
+      "Practical coordination across documentation, statutory compliance, signage, biomedical waste, fire safety, and staff readiness.",
+  },
+  {
+    title: "Technology-Driven Approach",
+    description:
+      "Connect clinical governance with HMS, ERP, EMR/EHR integrations, digital portals, and operational analytics.",
+  },
+  {
+    title: "Specialist Medical Network",
+    description:
+      "Structured second-opinion workflows built around credential verification, informed consent, and clinical independence.",
+  },
+  {
+    title: "Practical Implementation Support",
+    description:
+      "Step-by-step execution alongside hospital administrators and clinical heads without disrupting daily patient care.",
+  },
+];
+
+export const WORKING_APPROACH = [
   {
     step: "01",
-    title: "Discovery & Baseline Review",
-    description:
-      "We assess your facility profile, service scope, compliance baseline, or technology requirements to define clear priorities.",
+    title: "Understand",
+    description: "Review your facility profile, clinical scope, operational gaps, and immediate priorities.",
   },
   {
     step: "02",
-    title: "Gap Analysis & Roadmap",
-    description:
-      "Receive a structured gap report, milestone schedule, documentation checklist, and clear division of responsibilities.",
+    title: "Strategise",
+    description: "Define a clear roadmap across accreditation, empanelment, workflows, or technology systems.",
   },
   {
     step: "03",
-    title: "Implementation & Capacity Building",
-    description:
-      "Our consultants and engineers execute SOP development, workflow redesign, software setup, and hands-on staff training.",
+    title: "Implement",
+    description: "Execute documentation, portal filings, staff training, infrastructure setup, or software integration.",
   },
   {
     step: "04",
-    title: "Mock Audits, Go-Live & Continuity",
+    title: "Support and Improve",
+    description: "Conduct audits, resolve queries, train teams, and sustain long-term operational quality.",
+  },
+];
+
+export const ENGAGEMENT_SCOPES: EngagementScope[] = [
+  {
+    title: "Accreditation & Quality System Implementation",
+    category: "Accreditation & Quality",
     description:
-      "We validate operational readiness through internal audits, system testing, and post-implementation review.",
+      "Gap assessment, departmental SOP manuals, quality indicators, internal audits, and mock assessments for hospitals and nursing homes.",
+    deliverables: [
+      "NABH & QCI compliance gap checklist",
+      "Departmental policy manuals and registers",
+      "Staff quality training and mock audit review",
+    ],
   },
-];
-
-export const WHY_CHOOSE_ITEMS = [
   {
-    title: "Integrated Consulting + Technology",
+    title: "Hospital Empanelment & Insurance Desk Structuring",
+    category: "Empanelment & Insurance",
     description:
-      "Combine NABH quality governance, hospital management, insurance desk workflows, and custom healthcare software under one partner.",
+      "ROHINI registration, TPA and insurer dossier preparation, government scheme readiness, and hospital insurance desk SOPs.",
+    deliverables: [
+      "TPA, insurer & scheme application dossiers",
+      "Pre-authorisation and claims process guidance",
+      "Inspection readiness and renewal tracking",
+    ],
   },
   {
-    title: "Experienced Healthcare Leadership",
+    title: "Hospital Operations, Support & HealthTech Modernisation",
+    category: "Operations & Technology",
     description:
-      "Led by practitioners with hands-on hospital administration, NABH coordination, quality headship, and insurance desk experience.",
-  },
-  {
-    title: "Transparent, Evidence-Based Approach",
-    description:
-      "No exaggerated promises or fabricated claims—every recommendation is grounded in current standards and practical hospital workflows.",
-  },
-  {
-    title: "Privacy & Security by Design",
-    description:
-      "Role-based access control, encrypted medical record handling, explicit consent logging, and DPDP-aligned data governance.",
+      "Department workflow optimisation, wayfinding signage planning, HMS/ERP advisory, and healthcare digital presence.",
+    deliverables: [
+      "OPD/IPD workflow and workforce alignment",
+      "Safety, directional and patient information signage plan",
+      "HMS, appointment system and website architecture",
+    ],
   },
 ];
-
-export const DRAFT_PROJECTS: ProjectItem[] = [
-  {
-    slug: "mmc-erode-operational-efficiency",
-    title: "Operational Efficiency Improvement — Maniyan Medical Centre (MMC)",
-    client_name: "Maniyan Medical Centre (Draft Reference)",
-    location: "Erode, Tamil Nadu",
-    category: "Hospital Management",
-    summary:
-      "Provisional portfolio reference for hospital departmental workflow review and operational efficiency support in Erode (subject to client publication approval).",
-    scope: [
-      "Department workflow mapping",
-      "Patient waiting-time and coordination review",
-      "Staff process standardisation",
-    ],
-    status_note: "Provisional project record from legacy company profile — pending formal case-study approval.",
-  },
-  {
-    slug: "narayan-heart-centre-digital-strategy",
-    title: "Digital Marketing & Patient Engagement — Narayan Heart Centre & Hospital",
-    client_name: "Narayan Heart Centre & Hospital (Draft Reference)",
-    location: "Gobichettipalayam, Tamil Nadu",
-    category: "Healthcare Digital Marketing",
-    summary:
-      "Provisional portfolio reference covering digital outreach, hospital visibility, and patient engagement planning (subject to client approval).",
-    scope: [
-      "Patient engagement campaign structure",
-      "Specialty awareness content",
-      "Local digital presence planning",
-    ],
-    status_note: "Provisional project record from legacy company profile — pending formal case-study approval.",
-  },
-  {
-    slug: "kks-hospital-nabh-accreditation-support",
-    title: "NABH Accreditation Support — KKS Hospital Pvt Ltd.",
-    client_name: "KKS Hospital Pvt Ltd. (Draft Reference)",
-    location: "Tamil Nadu",
-    category: "NABH Accreditation",
-    summary:
-      "Provisional portfolio reference for structured NABH quality documentation, gap assessment, and readiness preparation (subject to client approval).",
-    scope: [
-      "NABH baseline gap assessment",
-      "SOP & manual preparation support",
-      "Internal audit & staff readiness",
-    ],
-    status_note: "Provisional project record from legacy company profile — pending formal case-study approval.",
-  },
-  {
-    slug: "sri-chakra-hospital-workforce-training",
-    title: "Workforce Optimisation & Staff Training — Sri Chakra Hospital",
-    client_name: "Sri Chakra Hospital (Draft Reference)",
-    location: "Gobichettipalayam, Tamil Nadu",
-    category: "Hospital Training & HR",
-    summary:
-      "Provisional portfolio reference for workforce planning, role alignment, and hospital staff training (subject to client approval).",
-    scope: [
-      "Workforce capacity & shift alignment",
-      "Patient safety & quality training",
-      "HR documentation organisation",
-    ],
-    status_note: "Provisional project record from legacy company profile — pending formal case-study approval.",
-  },
-];
-
-export const DRAFT_CLIENTS = [
-  { name: "Dakshin Trauma Centre & Hospital", city: "Tamil Nadu", note: "Provisional legacy reference" },
-  { name: "Sri Chakra Hospital", city: "Gobichettipalayam", note: "Provisional legacy reference" },
-  { name: "KKS Hospital Pvt Ltd.", city: "Tamil Nadu", note: "Provisional legacy reference" },
-  { name: "Maniyan Medical Centre", city: "Erode", note: "Provisional legacy reference" },
-  { name: "Palanisamy Ortho Centre & Hospital", city: "Tamil Nadu", note: "Provisional legacy reference" },
-  { name: "Raguram Hospital", city: "Tamil Nadu", note: "Provisional legacy reference" },
-  { name: "Ritheesh Hospital", city: "Tamil Nadu", note: "Provisional legacy reference" },
-];
-
-export const SAMPLE_BLOG_POSTS: BlogPostItem[] = [
-  {
-    slug: "preparing-your-hospital-for-nabh-entry-level-assessment",
-    title: "How Hospitals Can Structure a Practical NABH Readiness Roadmap",
-    category: "NABH Accreditation",
-    excerpt:
-      "A step-by-step framework covering gap assessment, departmental SOP ownership, quality indicators, and internal mock audits without disrupting daily patient care.",
-    content: `Preparing a hospital or nursing home for NABH accreditation requires disciplined clinical governance rather than last-minute paperwork. A practical roadmap breaks preparation into four manageable phases:
-
-1. Baseline Gap Assessment: Map existing infrastructure, biomedical safety, infection control, and medical record practices against the applicable NABH programme standards (Entry-Level, SHCO, or Full Accreditation).
-2. SOP & Policy Ownership: Assign clear departmental champions across Nursing, OPD, IPD, OT, ICU, Pharmacy, and HR so standard operating procedures reflect real daily workflows.
-3. Quality Indicators & Safety Culture: Track medication safety, infection rates, patient feedback, and incident reporting consistently through monthly quality committee reviews.
-4. Internal Mock Audits: Conduct structured trace audits across patient files, emergency preparedness, and statutory compliance before filing for assessment.
-
-Note: Self-assessments and internal mock audits are preparatory tools and do not constitute an official NABH evaluation.`,
-    published_at: "2026-03-15",
-    author_name: "AVP DigiCare Quality Advisory",
-    read_time: "5 min read",
-  },
-  {
-    slug: "integrating-hms-emr-for-hospital-efficiency",
-    title: "Connecting Hospital Management Systems (HMS) with Clinical Quality",
-    category: "Healthcare Technology",
-    excerpt:
-      "Why modern hospitals benefit when appointment scheduling, billing, EMR documentation, and NABH quality indicator tracking operate on unified workflows.",
-    content: `Disconnected spreadsheets and legacy billing tools create blind spots for hospital leadership. When Hospital Management Systems (HMS), Electronic Medical Records (EMR), and administrative ERP tools are properly aligned, hospitals achieve faster patient turnaround, cleaner insurance pre-authorisations, and verifiable audit trails.
-
-Key priorities during HMS implementation include role-based access control, structured clinical templates, automated appointment reminders, and clean data analytics dashboards for medical superintendents and operations teams.`,
-    published_at: "2026-04-02",
-    author_name: "AVP DigiCare HealthTech Team",
-    read_time: "4 min read",
-  },
-  {
-    slug: "building-compliant-second-opinion-telemedicine-workflows",
-    title: "Clinical Governance & Patient Privacy in Second Opinion Platforms",
-    category: "Medical Consultation",
-    excerpt:
-      "Essential safeguards for online second-opinion services—from medical registration verification and informed consent to DPDP-aligned report storage.",
-    content: `Patients seeking specialist second opinions expect both timely access and rigorous medical accountability. Responsible second-opinion platforms must uphold four pillars:
-
-- Verified Practitioners: Only qualified doctors with verified medical council registration should review clinical cases.
-- Explicit Informed Consent: Patients must understand the scope, limitations, and emergency boundaries of remote second opinions.
-- Independent Clinical Judgement: Specialists review primary diagnostic records and imaging directly—AI must never replace or pose as a doctor's clinical opinion.
-- Private Document Storage: Medical reports and opinions belong in encrypted, access-controlled repositories with full audit logs.`,
-    published_at: "2026-05-10",
-    author_name: "AVP DigiCare Clinical Governance",
-    read_time: "4 min read",
-  },
-];
-
-export const HOME_FAQS = [
-  {
-    q: "Which NABH programme should our hospital or clinic consider first?",
-    a: "The right programme depends on your bed strength, clinical scope, and current documentation maturity. Entry-Level or Small Healthcare Organisation (SHCO) standards are often suited for smaller or mid-sized facilities, while multi-speciality hospitals may pursue full accreditation. Our team helps evaluate the right pathway during an initial review.",
-  },
-  {
-    q: "Does AVP DigiCare guarantee NABH accreditation or official NABH approval?",
-    a: "No. AVP DigiCare Consulting Services is an independent healthcare consulting partner. We are not officially affiliated with NABH, and accreditation decisions rest solely with the accrediting body following formal assessment.",
-  },
-  {
-    q: "Can we engage AVP DigiCare for both hospital IT software and consulting?",
-    a: "Yes. Our IT Solutions & Healthcare Technology division builds and integrates HMS, hospital ERP, EMR/EHR modules, custom portals, analytics dashboards, and ethical automation alongside our quality and operations consulting.",
-  },
-  {
-    q: "How does the Second Opinion platform ensure clinical safety and privacy?",
-    a: "Every specialist profile requires credential and medical registration verification by administrators before activation. Medical documents are stored privately with role-based access and patient consent tracking, and AI-generated output is never presented as a doctor's medical opinion.",
-  },
-  {
-    q: "How do I schedule a consultation or contact the AVP DigiCare team?",
-    a: "You can submit an enquiry or book a consultation directly on this website, use our NABH Readiness Assessment tool, or email avpdigicare@gmail.com. Business telephone and WhatsApp lines are centrally managed through our verified admin settings.",
-  },
-];
-
-export interface LocationPageConfig {
-  slug: string;
-  city: string;
-  region: string;
-  title: string;
-  metaTitle: string;
-  metaDescription: string;
-  heroSummary: string;
-  localContext: string;
-  focusAreas: string[];
-  hospitalTypes: string[];
-}
-
-export const LOCATION_PAGES: Record<string, LocationPageConfig> = {
-  "nabh-consultant-chennai": {
-    slug: "nabh-consultant-chennai",
-    city: "Chennai",
-    region: "Chennai Metropolitan Region, Tamil Nadu",
-    title: "NABH Accreditation & Hospital Consulting in Chennai",
-    metaTitle: "NABH Consultant in Chennai | Hospital Quality & Tech | AVP DigiCare",
-    metaDescription:
-      "Independent NABH accreditation consulting, hospital operations management, insurance desk setup, and healthcare IT solutions for hospitals and clinics in Chennai.",
-    heroSummary:
-      "Supporting tertiary care centres, specialty hospitals, and urban clinics across Chennai with structured NABH readiness, clinical governance, and healthcare software modernisation.",
-    localContext:
-      "Chennai serves as a major referral hub for multi-speciality care, surgical centres, and medical tourism across South India. High patient volumes and stringent insurer empanelment standards require disciplined quality systems, infection control audits, and integrated Hospital Management Systems (HMS).",
-    focusAreas: [
-      "Full NABH & Entry-Level readiness for urban multi-speciality and day-care surgical centres",
-      "Insurance desk structuring, pre-authorisation turnaround, and TPA empanelment documentation",
-      "Digital transformation: EMR workflows, appointment portals, and executive analytics dashboards",
-      "On-site mock audits, biomedical safety checks, and nursing competency workshops",
-    ],
-    hospitalTypes: [
-      "Multi-speciality tertiary hospitals",
-      "Single-speciality surgical & cardiac centres",
-      "Fertility, eye, and dental specialty clinics",
-      "Diagnostic and imaging centres",
-    ],
-  },
-  "nabh-consultant-erode": {
-    slug: "nabh-consultant-erode",
-    city: "Erode",
-    region: "Kavindapadi, Bhavani & Erode District, Tamil Nadu",
-    title: "NABH Consultant & Hospital Advisory in Erode",
-    metaTitle: "NABH Consultant in Erode | AVP DigiCare Consulting Services",
-    metaDescription:
-      "Headquartered in Kavindapadi, Erode District—AVP DigiCare provides NABH quality consulting, hospital management, staff training, and IT solutions across Erode & Gobichettipalayam.",
-    heroSummary:
-      "Based in Kavindapadi (Bhavani Taluk, Erode District), AVP DigiCare works closely with hospitals, trauma centres, and nursing homes across Erode, Bhavani, Perundurai, and Gobichettipalayam.",
-    localContext:
-      "Growing regional hospitals in Erode District balance strong community trust with increasing expectations around patient safety, statutory compliance, and cashless insurance readiness. Being locally rooted enables responsive on-site handholding for documentation, staff induction, and mock assessments.",
-    focusAreas: [
-      "Hands-on NABH Entry-Level & SHCO implementation for 20-to-150 bed regional hospitals",
-      "Practical departmental SOPs for trauma care, orthopaedics, maternity, and ICU units",
-      "Hospital workforce optimisation, nursing training, and HR credentialing files",
-      "Hospital signage, wayfinding layout, and patient information displays",
-    ],
-    hospitalTypes: [
-      "District trauma and orthopaedic centres",
-      "Maternity, paediatric, and nursing homes",
-      "Taluk-level multi-speciality hospitals",
-      "Diagnostic laboratories & polyclinics",
-    ],
-  },
-  "nabh-consultant-coimbatore": {
-    slug: "nabh-consultant-coimbatore",
-    city: "Coimbatore",
-    region: "Coimbatore & Kongu Region, Tamil Nadu",
-    title: "NABH Accreditation & Healthcare Technology Consulting in Coimbatore",
-    metaTitle: "NABH Consultant in Coimbatore | Hospital IT & Quality | AVP DigiCare",
-    metaDescription:
-      "NABH consulting, hospital workflow optimisation, and custom healthcare IT solutions for Coimbatore hospitals, specialty institutes, and nursing homes.",
-    heroSummary:
-      "Partnering with Coimbatore's advancing healthcare institutions to align clinical quality standards, hospital ERP workflows, and patient-centric digital services.",
-    localContext:
-      "Coimbatore's healthcare ecosystem combines established medical institutions with rapidly scaling specialty clinics serving western Tamil Nadu and neighbouring Kerala. Maintaining consistent clinical documentation, NABH renewal readiness, and scalable IT systems is essential for sustainable growth.",
-    focusAreas: [
-      "Continuous NABH compliance maintenance and surveillance audit preparation",
-      "Hospital ERP, billing integration, and clinical analytics for multi-branch groups",
-      "Ethical healthcare digital marketing and specialty outreach campaigns",
-      "Quality committee governance and clinical audit indicator design",
-    ],
-    hospitalTypes: [
-      "Specialty medical institutes & heart centres",
-      "Multi-branch clinic networks",
-      "Mid-sized corporate & trust hospitals",
-      "Rehabilitation and day-care centres",
-    ],
-  },
-  "nabh-consultant-salem": {
-    slug: "nabh-consultant-salem",
-    city: "Salem",
-    region: "Salem & Surrounding Districts, Tamil Nadu",
-    title: "NABH Quality & Hospital Management Consulting in Salem",
-    metaTitle: "NABH Consultant in Salem | Hospital Management | AVP DigiCare",
-    metaDescription:
-      "End-to-end NABH accreditation advisory, insurance empanelment support, and staff training for hospitals and clinics in Salem, Tamil Nadu.",
-    heroSummary:
-      "Helping hospitals and nursing homes in Salem build reliable patient safety protocols, streamline insurance desk operations, and prepare systematically for NABH assessments.",
-    localContext:
-      "As a key healthcare hub connecting central and northern Tamil Nadu districts, Salem hospitals handle diverse acute and chronic caseloads. Structured SOPs, emergency preparedness drills, and streamlined TPA billing workflows significantly reduce operational friction.",
-    focusAreas: [
-      "Step-by-step gap assessment and NABH documentation tailored to mid-sized hospitals",
-      "Insurance desk setup, cashless claim checklists, and empanelment readiness",
-      "Staff awareness workshops on infection control, biomedical waste, and fire safety",
-      "HMS implementation support and digital patient appointment workflows",
-    ],
-    hospitalTypes: [
-      "Regional multi-speciality hospitals",
-      "Orthopaedic & surgical nursing homes",
-      "Emergency & critical care facilities",
-      "Outpatient specialty clinics",
-    ],
-  },
-  "nabh-consultant-namakkal": {
-    slug: "nabh-consultant-namakkal",
-    city: "Namakkal",
-    region: "Namakkal, Tiruchengode & Rasipuram, Tamil Nadu",
-    title: "NABH Accreditation & Clinic Consulting in Namakkal",
-    metaTitle: "NABH Consultant in Namakkal | SHCO & Clinic Quality | AVP DigiCare",
-    metaDescription:
-      "Practical NABH Entry-Level, SHCO, and clinic quality consulting, hospital signage, and IT workflow support for healthcare facilities in Namakkal District.",
-    heroSummary:
-      "Delivering practical, cost-conscious NABH quality systems, staff training, and hospital software guidance for nursing homes and hospitals across Namakkal, Tiruchengode, and Rasipuram.",
-    localContext:
-      "Small and medium healthcare organisations across Namakkal District need accreditation frameworks that strengthen patient safety without creating unmanageable administrative overhead. We design lean, practical SOPs and training modules suited to your team size.",
-    focusAreas: [
-      "Small Healthcare Organisation (SHCO) & Entry-Level NABH readiness consulting",
-      "Lean medical record keeping, consent forms, and medication safety checklists",
-      "Hospital wayfinding, department identification, and statutory safety signage",
-      "Affordable clinic/hospital billing & appointment software integration",
-    ],
-    hospitalTypes: [
-      "Small Healthcare Organisations (under 50 beds)",
-      "Maternity and general nursing homes",
-      "Polyclinics and diagnostic labs",
-      "Specialty consultation centres",
-    ],
-  },
-  "nabh-consultant-tamil-nadu": {
-    slug: "nabh-consultant-tamil-nadu",
-    city: "Tamil Nadu",
-    region: "Statewide Hospital Advisory across Tamil Nadu",
-    title: "NABH Accreditation & Healthcare Consulting Across Tamil Nadu",
-    metaTitle: "NABH Consultant in Tamil Nadu | AVP DigiCare Consulting Services",
-    metaDescription:
-      "Statewide NABH accreditation consulting, hospital management, healthcare IT solutions, and staff training across Chennai, Erode, Coimbatore, Salem, Namakkal, and Madurai.",
-    heroSummary:
-      "Comprehensive healthcare quality consulting, hospital management, insurance desk advisory, and custom HealthTech deployment for institutions across Tamil Nadu.",
-    localContext:
-      "From metropolitan medical hubs to district-headquarter nursing homes, hospitals across Tamil Nadu face common challenges: regulatory compliance, insurance empanelment requirements, skilled staff retention, and digital workflow modernisation. AVP DigiCare delivers hybrid remote documentation plus structured on-site visits statewide.",
-    focusAreas: [
-      "Statewide coverage with Erode District headquarters and hybrid remote + on-site delivery",
-      "All 8 divisions: NABH quality, hospital management, insurance, digital marketing, IT, HR & signage",
-      "Preliminary online NABH Readiness Assessment with downloadable gap-analysis reports",
-      "Long-term partner for hospital growth, compliance governance, and technology scale",
-    ],
-    hospitalTypes: [
-      "Tertiary multi-speciality hospitals",
-      "District nursing homes & SHCOs",
-      "Specialty eye, ortho, cardiac & maternity hospitals",
-      "Diagnostic and outpatient clinics",
-    ],
-  },
-};

@@ -1,43 +1,43 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms of use for AVP DigiCare Consulting Services website and platforms.",
+  description: "Terms and conditions governing use of the AVP DigiCare Consulting Services website.",
   alternates: { canonical: "/terms-and-conditions" },
 };
 
 export default function TermsPage() {
   return (
     <div>
-      <Breadcrumbs items={[{ label: "Terms & Conditions" }]} />
+      <Breadcrumbs items={[{ label: "Terms and Conditions" }]} />
+      <PageHeader
+        kicker="Governance"
+        title="Terms and Conditions"
+        description="Terms governing informational use and service enquiries on the AVP DigiCare Consulting Services website."
+      />
       <section className="bg-surface py-14">
         <div className="container-corporate max-w-4xl">
-          <Card className="space-y-5 p-8 text-sm leading-relaxed text-ink-muted">
-            <h1 className="font-heading text-3xl font-extrabold text-navy-700">Terms &amp; Conditions</h1>
+          <div className="space-y-5 rounded-2xl border border-border bg-white p-8 text-sm leading-relaxed text-ink-muted shadow-card">
+            <h2 className="font-heading text-lg font-bold text-navy-700">1. Consulting &amp; Technology Engagements</h2>
             <p>
-              By accessing AVP DigiCare Consulting Services platforms, you agree to provide accurate
-              organisational or personal details and use our consulting, assessment, and medical
-              directory features responsibly.
+              Information published on this website provides an overview of AVP DigiCare&apos;s
+              consulting, empanelment, hospital support, and technology divisions. Formal
+              engagements are governed by written scope-of-work agreements.
             </p>
-            <h2 className="font-heading text-lg font-bold text-navy-700">1. Consulting Scope</h2>
+            <h2 className="font-heading text-lg font-bold text-navy-700">2. Independent Advisory</h2>
             <p>
-              All hospital management, NABH readiness, insurance desk, and IT engagements are
-              governed by formal written scope-of-work agreements.
+              AVP DigiCare does not guarantee accreditation certifications or insurance/government
+              panel approvals, which remain the sole decision of the respective accrediting body,
+              insurer, TPA, or public authority.
             </p>
-            <h2 className="font-heading text-lg font-bold text-navy-700">2. Preliminary Assessments</h2>
+            <h2 className="font-heading text-lg font-bold text-navy-700">3. Second Opinion Network</h2>
             <p>
-              The online NABH Readiness Assessment provides a preliminary self-assessment indicator
-              for internal planning and does not constitute an official accreditation audit.
+              Specialist second opinions operate only through verified, registered medical
+              practitioners following informed consent and applicable Indian telemedicine rules.
             </p>
-            <h2 className="font-heading text-lg font-bold text-navy-700">3. Second Opinion Platform</h2>
-            <p>
-              Specialist profiles are listed only after administrative credential review. Live
-              teleconsultations and payment gateways activate only when legal and clinical approvals
-              are enabled in platform configuration.
-            </p>
-          </Card>
+          </div>
         </div>
       </section>
     </div>

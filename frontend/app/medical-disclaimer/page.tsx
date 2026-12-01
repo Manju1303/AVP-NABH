@@ -1,50 +1,50 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
-  title: "Medical & NABH Disclaimer",
+  title: "Medical & Regulatory Disclaimer",
   description:
-    "Important medical, telemedicine, AI boundary, and independent NABH consulting disclaimers for AVP DigiCare Consulting Services.",
+    "Important medical, telemedicine, AI boundary, and independent accreditation/empanelment disclaimers for AVP DigiCare Consulting Services.",
   alternates: { canonical: "/medical-disclaimer" },
 };
 
 export default function MedicalDisclaimerPage() {
   return (
     <div>
-      <Breadcrumbs items={[{ label: "Medical & NABH Disclaimer" }]} />
+      <Breadcrumbs items={[{ label: "Medical Disclaimer" }]} />
+      <PageHeader
+        kicker="Clinical & Regulatory Notice"
+        title="Medical & Regulatory Disclaimer"
+        description="Clear boundaries regarding medical second opinions, emergency care, AI tools, and independent accreditation/empanelment consulting."
+      />
       <section className="bg-surface py-14">
         <div className="container-corporate max-w-4xl">
-          <Card className="space-y-5 p-8 text-sm leading-relaxed text-ink-muted">
-            <h1 className="font-heading text-3xl font-extrabold text-navy-700">
-              Medical, Telemedicine &amp; NABH Advisory Disclaimer
-            </h1>
+          <div className="space-y-5 rounded-2xl border border-border bg-white p-8 text-sm leading-relaxed text-ink-muted shadow-card">
             <h2 className="font-heading text-lg font-bold text-navy-700">
-              1. Independent NABH Consulting Disclaimer
+              1. Not a Medical Practitioner or Emergency Service
             </h2>
             <p>
-              AVP DigiCare Consulting Services is an independent healthcare quality and hospital
-              management consultancy. We are not affiliated with, endorsed by, or an official agent
-              of NABH or QCI. Readiness assessments and gap reports generated on this site are
-              preliminary self-assessments and do not guarantee accreditation.
+              AVP DigiCare Consulting Services is not itself a medical practitioner and does not
+              provide emergency or primary care. If a patient experiences acute symptoms or a medical
+              emergency, visit the nearest hospital emergency department immediately.
             </p>
             <h2 className="font-heading text-lg font-bold text-navy-700">
-              2. Second Opinion &amp; Emergency Boundary
+              2. Independent Clinical Judgement &amp; AI Policy
             </h2>
             <p>
-              The Second Opinion module is not an emergency service. If you or a patient experience
-              acute chest pain, breathing difficulty, trauma, stroke symptoms, or any medical
-              emergency, immediately visit the nearest emergency department.
+              Second opinions are authored solely by qualified, registered medical practitioners
+              after reviewing patient records under informed consent. AI-generated content is never
+              presented as a doctor&apos;s medical opinion.
             </p>
             <h2 className="font-heading text-lg font-bold text-navy-700">
-              3. Human Clinical Judgement &amp; AI Policy
+              3. Independent Accreditation &amp; Empanelment Advisory
             </h2>
             <p>
-              Medical opinions delivered through our platform come exclusively from qualified,
-              verified, registered medical practitioners exercising independent clinical judgement.
-              AI-generated text is never presented as a doctor&apos;s medical opinion.
+              AVP DigiCare is not officially affiliated with NABH, NABL, QCI, GIPSA, GIC, IRDAI, or
+              government health schemes, and makes no guarantee of certification or panel approval.
             </p>
-          </Card>
+          </div>
         </div>
       </section>
     </div>

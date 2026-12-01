@@ -1,126 +1,132 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Lock, ShieldAlert, Stethoscope } from "lucide-react";
+import { ArrowRight, Lock, ShieldAlert, Stethoscope } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { MEDICAL_SPECIALTIES } from "@/lib/site-data";
+import { PageHeader } from "@/components/layout/page-header";
+import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { SECOND_OPINION_SPECIALTIES, SECOND_OPINION_STEPS } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Second Opinion & Specialist Doctor Network",
+  title: "Specialist Doctor Network & Second Opinion",
   description:
-    "Secure specialist medical second-opinion platform with verified registered medical practitioners, encrypted report upload, and informed consent.",
+    "Connect with qualified medical specialists for independent reviews of diagnoses, medical reports, and treatment options through AVP DigiCare's specialist network.",
   alternates: { canonical: "/second-opinion" },
 };
 
 export default function SecondOpinionPage() {
   return (
     <div>
-      <Breadcrumbs items={[{ label: "Second Opinion Network" }]} />
+      <Breadcrumbs items={[{ label: "Second Opinion" }]} />
 
-      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14 sm:py-16">
-        <div className="container-corporate max-w-4xl">
-          <Badge variant="teal">
-            Division 06 · Specialist Medical Second Opinion
-          </Badge>
-          <h1 className="mt-4 font-heading text-3xl font-extrabold text-navy-800 sm:text-5xl">
-            Independent Clinical Second Opinions From Verified Specialists
-          </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-muted sm:text-lg">
-            Upload diagnostic reports privately, record informed consent, and receive structured
-            clinical review from qualified, admin-verified registered medical practitioners.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/doctors"
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
-            >
-              Find a Specialist <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/book-consultation"
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 shadow-sm hover:border-teal-500 hover:text-teal-700"
-            >
-              Request Consultation
-            </Link>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        kicker="Service 09 · Specialist Doctor Network"
+        title="Expert Medical Opinions. Greater Clarity. Better-Informed Decisions."
+        description="Connect with qualified medical specialists for independent reviews of diagnoses, medical reports and treatment options through AVP DigiCare's specialist doctor network."
+      >
+        <Link
+          href="#patient-enquiry"
+          className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-5 py-3 text-sm font-semibold text-white hover:bg-navy-800"
+        >
+          Request Second Opinion <ArrowRight className="h-4 w-4" />
+        </Link>
+        <Link
+          href="/medical-disclaimer"
+          className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-5 py-3 text-sm font-semibold text-navy-700 hover:border-teal-500"
+        >
+          Clinical &amp; Privacy Governance
+        </Link>
+      </PageHeader>
 
-      <section className="bg-surface py-14">
-        <div className="container-corporate space-y-10">
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                step: "1. Register & Consent",
-                desc: "Create a secure patient account, review telemedicine boundaries, and log explicit informed consent.",
-              },
-              {
-                step: "2. Select Verified Specialist",
-                desc: "Browse doctors whose qualifications and medical council registrations are verified by AVP DigiCare admins.",
-              },
-              {
-                step: "3. Upload Reports & Receive Opinion",
-                desc: "Upload PDF/imaging summaries privately and track consultation status until the specialist delivers an independent written opinion.",
-              },
-            ].map((s) => (
-              <Card key={s.step} className="p-6">
-                <Stethoscope className="h-6 w-6 text-teal-600" />
-                <h2 className="mt-3 font-heading text-lg font-bold text-navy-700">{s.step}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{s.desc}</p>
-              </Card>
-            ))}
-          </div>
-
-          <Card className="p-7">
-            <h2 className="font-heading text-2xl font-bold text-navy-700">Proposed Medical Specialties</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-5">
-              {MEDICAL_SPECIALTIES.map((spec) => (
-                <Link
-                  key={spec}
-                  href={`/doctors?specialty=${encodeURIComponent(spec)}`}
-                  className="rounded-xl border border-border bg-surface px-4 py-3 text-center text-sm font-semibold text-navy-700 hover:border-teal-500 hover:text-teal-600"
-                >
-                  {spec}
-                </Link>
-              ))}
-            </div>
-          </Card>
-
-          <div className="grid gap-6 md:grid-cols-2">
-            <Card className="p-6">
-              <div className="flex items-center gap-2 text-navy-700">
-                <Lock className="h-5 w-5 text-teal-600" />
-                <h3 className="font-heading text-lg font-bold">Doctor Verification &amp; Privacy</h3>
+      <section className="bg-surface py-16">
+        <div className="container-corporate grid items-start gap-10 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-7">
+            {/* Specialities */}
+            <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
+              <div className="flex items-center gap-2.5">
+                <Stethoscope className="h-5 w-5 text-teal-600" />
+                <h2 className="font-heading text-2xl font-bold text-navy-700">
+                  Proposed Medical Specialities
+                </h2>
               </div>
-              <ul className="mt-3 space-y-2 text-sm text-ink-muted">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                  <span>Only qualified, registered medical practitioners approved by admins appear publicly.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                  <span>Medical documents are stored in private access-controlled storage with audit trails.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
-                  <span>Never presents AI-generated text as a clinician&apos;s medical opinion.</span>
-                </li>
-              </ul>
-            </Card>
+              <p className="mt-2 text-sm text-ink-muted">
+                Specialist categories supported by our network, subject to active credential
+                verification and practitioner availability:
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                {SECOND_OPINION_SPECIALTIES.map((sp) => (
+                  <div
+                    key={sp}
+                    className="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-navy-700"
+                  >
+                    {sp}
+                  </div>
+                ))}
+                <div className="rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm font-medium text-ink-muted">
+                  Other verified specialities
+                </div>
+              </div>
+            </div>
 
-            <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-xs leading-relaxed text-amber-950">
+            {/* 5-step process */}
+            <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
+              <h2 className="font-heading text-2xl font-bold text-navy-700">
+                Second Opinion Process
+              </h2>
+              <ol className="mt-5 space-y-4">
+                {SECOND_OPINION_STEPS.map((item) => (
+                  <li key={item.step} className="flex items-start gap-4 border-b border-border/60 pb-4 last:border-0 last:pb-0">
+                    <span className="font-heading text-base font-bold text-teal-600">
+                      {item.step}
+                    </span>
+                    <div>
+                      <h3 className="text-sm font-bold text-navy-700">{item.title}</h3>
+                      <p className="mt-1 text-sm text-ink-muted">{item.desc}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Verified Doctor Roster Status */}
+            <div className="rounded-2xl border border-border bg-white p-7 shadow-card">
+              <div className="flex items-center gap-2.5">
+                <Lock className="h-5 w-5 text-teal-600" />
+                <h2 className="font-heading text-xl font-bold text-navy-700">
+                  Specialist Credentialing &amp; Patient Privacy
+                </h2>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                Individual doctor profiles, qualifications, and medical council registrations are
+                published only after direct credential verification and written practitioner
+                onboarding approval. Patient records are handled strictly under informed consent
+                and applicable Indian privacy and telemedicine standards, and are never exposed
+                publicly.
+              </p>
+            </div>
+
+            {/* Medical Disclaimer */}
+            <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5 text-xs leading-relaxed text-amber-950">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
-              <div className="space-y-2">
-                <p className="font-bold">Telemedicine &amp; Emergency Notice</p>
+              <div className="space-y-1.5">
+                <p className="font-bold">Important Medical &amp; Emergency Care Disclaimer</p>
                 <p>
-                  This service is strictly for planned specialist second opinions and is NOT intended
-                  for medical emergencies. In an emergency, visit the nearest hospital casualty
-                  department immediately. Live teleconsultations activate only after clinical
-                  workflows, doctor credentials, and applicable legal approvals are verified.
+                  AVP DigiCare Consulting Services is not a medical practitioner and does not
+                  provide emergency or primary care. Second opinions are provided solely by
+                  qualified, registered doctors exercising independent clinical judgement; AI-generated
+                  content is never presented as a medical opinion. In any medical emergency, seek
+                  immediate in-person hospital care.
                 </p>
               </div>
             </div>
+          </div>
+
+          <div id="patient-enquiry" className="lg:col-span-5">
+            <EnquiryForm
+              defaultService="Specialist Doctor Network & Second Opinion"
+              sourcePage="/second-opinion"
+              title="Patient Second Opinion Enquiry"
+              subtitle="Submit your enquiry to coordinate an independent specialist consultation."
+            />
           </div>
         </div>
       </section>

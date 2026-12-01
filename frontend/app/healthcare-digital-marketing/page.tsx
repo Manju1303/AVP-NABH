@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { DivisionTemplate } from "@/components/sections/division-template";
-import { EIGHT_DIVISIONS } from "@/lib/site-data";
+import { NINE_SERVICES } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Healthcare Digital Marketing",
   description:
-    "Healthcare website development, medical SEO, Google Ads, social media management, hospital branding, and patient engagement analytics.",
+    "Healthcare website development, search engine optimisation, Google Business Profile management, social media, Google Ads, and hospital branding.",
   alternates: { canonical: "/healthcare-digital-marketing" },
 };
 
 export default function HealthcareDigitalMarketingPage() {
-  return <DivisionTemplate division={EIGHT_DIVISIONS[3]} />;
+  return <DivisionTemplate division={NINE_SERVICES[5]} />;
 }

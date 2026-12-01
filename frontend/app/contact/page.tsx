@@ -1,10 +1,9 @@
 "use client";
 
 import React from "react";
-import { Mail, MapPin, Phone, MessageSquare } from "lucide-react";
+import { Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
+import { PageHeader } from "@/components/layout/page-header";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { useApp } from "@/components/providers/app-provider";
 import { buildWhatsAppUrl } from "@/lib/utils";
@@ -13,31 +12,27 @@ export default function ContactPage() {
   const { settings } = useApp();
   const waUrl = buildWhatsAppUrl(
     settings.whatsapp_number,
-    "Hello AVP DigiCare Consulting Services, I would like to connect regarding hospital consulting / IT solutions."
+    "Hello AVP DigiCare Consulting Services, I would like to discuss healthcare consulting, empanelment, or technology solutions."
   );
 
   return (
     <div>
       <Breadcrumbs items={[{ label: "Contact Us" }]} />
-      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14">
-        <div className="container-corporate max-w-4xl">
-          <Badge variant="teal">
-            Get in Touch
-          </Badge>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
-            Contact AVP DigiCare Consulting Services
-          </h1>
-          <p className="mt-3 text-sm text-ink-muted sm:text-base">
-            Reach our healthcare consulting, NABH advisory, or technology engineering teams.
-          </p>
-        </div>
-      </section>
 
-      <section className="bg-surface py-14">
-        <div className="container-corporate grid gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-5">
-            <Card className="p-6 space-y-4">
-              <h2 className="font-heading text-xl font-bold text-navy-700">Office &amp; Contact Channels</h2>
+      <PageHeader
+        kicker="Connect With AVP DigiCare"
+        title="Contact Us & Consultation Enquiry"
+        description="Speak with our team regarding hospital accreditation, insurance empanelment, management consulting, hospital support, IT solutions, or specialist second opinions."
+      />
+
+      <section id="consultation" className="bg-surface py-16">
+        <div className="container-corporate grid gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-5">
+            <div className="rounded-2xl border border-border bg-white p-7 shadow-card space-y-5">
+              <h2 className="font-heading text-xl font-bold text-navy-700">
+                Office &amp; Direct Channels
+              </h2>
+
               <div className="flex items-start gap-3 text-sm text-ink-muted">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
                 <div>
@@ -45,48 +40,52 @@ export default function ContactPage() {
                   <p>{settings.office_address}</p>
                 </div>
               </div>
+
               <div className="flex items-start gap-3 text-sm text-ink-muted">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
                 <div>
-                  <p className="font-semibold text-navy-700">Email</p>
+                  <p className="font-semibold text-navy-700">Business Email</p>
                   <a href={`mailto:${settings.contact_email}`} className="text-teal-600 hover:underline">
                     {settings.contact_email}
                   </a>
                 </div>
               </div>
+
               <div className="flex items-start gap-3 text-sm text-ink-muted">
                 <Phone className="mt-0.5 h-5 w-5 shrink-0 text-teal-600" />
                 <div>
-                  <p className="font-semibold text-navy-700">Telephone</p>
+                  <p className="font-semibold text-navy-700">Business Telephone</p>
                   {settings.primary_phone ? (
-                    <p>{settings.primary_phone}</p>
+                    <a href={`tel:${settings.primary_phone}`} className="text-navy-700 hover:text-teal-600">
+                      {settings.primary_phone}
+                    </a>
                   ) : (
                     <p className="text-xs text-ink-subtle">
-                      Pending verification — configurable via Admin Business Settings.
+                      Pending owner verification — configure via NEXT_PUBLIC_API_URL settings.
                     </p>
                   )}
                 </div>
               </div>
+
               {waUrl && (
                 <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0E7266]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0E7266]"
                 >
                   <MessageSquare className="h-4 w-4" />
-                  Message on WhatsApp
+                  WhatsApp Enquiry
                 </a>
               )}
-            </Card>
+            </div>
           </div>
 
           <div className="lg:col-span-7">
             <EnquiryForm
-              mode="lead"
               sourcePage="/contact"
-              title="Send an Enquiry"
-              subtitle="All enquiries are stored in PostgreSQL and routed to the appropriate division."
+              title="Consultation & Service Enquiry Form"
+              subtitle="Fields marked * are required."
             />
           </div>
         </div>

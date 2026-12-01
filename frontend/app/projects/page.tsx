@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
-import { DRAFT_PROJECTS } from "@/lib/site-data";
+import { PageHeader } from "@/components/layout/page-header";
+import { ENGAGEMENT_SCOPES } from "@/lib/site-data";
 
 export const metadata: Metadata = {
-  title: "Projects & Case Studies",
+  title: "Projects & Advisory Scopes",
   description:
-    "Provisional portfolio references of hospital consulting, NABH readiness, digital strategy, and workforce training engagements.",
+    "Representative hospital consulting, accreditation readiness, empanelment, and healthcare technology engagement areas delivered by AVP DigiCare.",
   alternates: { canonical: "/projects" },
 };
 
@@ -17,44 +16,62 @@ export default function ProjectsPage() {
   return (
     <div>
       <Breadcrumbs items={[{ label: "Projects" }]} />
-      <section className="border-b border-border bg-gradient-to-br from-teal-50/90 via-white to-sky-50/80 py-14">
-        <div className="container-corporate max-w-4xl">
-          <Badge variant="teal">
-            Provisional Engagement Portfolio
-          </Badge>
-          <h1 className="mt-3 font-heading text-3xl font-extrabold text-navy-800 sm:text-4xl">
-            Projects &amp; Hospital References
-          </h1>
-          <p className="mt-3 text-sm text-ink-muted sm:text-base">
-            Draft engagement summaries from AVP DigiCare&apos;s consulting profile, maintained in the
-            CMS and subject to client permission and approval.
-          </p>
-        </div>
-      </section>
 
-      <section className="bg-surface py-14">
-        <div className="container-corporate grid gap-6 md:grid-cols-2">
-          {DRAFT_PROJECTS.map((p) => (
-            <Card key={p.slug} className="flex flex-col justify-between p-7 hover:shadow-card-hover">
-              <div>
-                <div className="flex items-center justify-between">
-                  <Badge variant="teal">{p.category}</Badge>
-                  <span className="text-xs font-medium text-ink-subtle">{p.location}</span>
+      <PageHeader
+        kicker="Project Portfolio"
+        title="Healthcare Consulting & Technology Engagements"
+        description="Representative engagement scopes across hospital quality, insurance empanelment, operational management, and digital modernisation."
+      />
+
+      <section className="bg-surface py-16">
+        <div className="container-corporate space-y-10">
+          <div className="grid gap-6 md:grid-cols-3">
+            {ENGAGEMENT_SCOPES.map((proj) => (
+              <div
+                key={proj.title}
+                className="flex flex-col justify-between rounded-2xl border border-border bg-white p-7 shadow-card"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-teal-600">
+                    {proj.category}
+                  </p>
+                  <h2 className="mt-2 font-heading text-xl font-bold text-navy-700">
+                    {proj.title}
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-ink-muted">{proj.description}</p>
                 </div>
-                <h2 className="mt-3 font-heading text-xl font-bold text-navy-700">{p.title}</h2>
-                <p className="mt-2 text-sm text-ink-muted">{p.summary}</p>
-                <p className="mt-3 text-xs italic text-ink-subtle">{p.status_note}</p>
+
+                <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm text-ink">
+                  {proj.deliverables.map((d) => (
+                    <li key={d} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="mt-5 border-t border-border pt-4">
-                <Link
-                  href={`/projects/${p.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 hover:underline"
-                >
-                  Open Project Reference <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </Card>
-          ))}
+            ))}
+          </div>
+
+          <div className="rounded-2xl border border-border bg-white p-7 text-sm leading-relaxed text-ink-muted">
+            <h3 className="font-heading text-lg font-bold text-navy-700">
+              Client Confidentiality &amp; Case Study Publication Policy
+            </h3>
+            <p className="mt-2">
+              AVP DigiCare respects hospital confidentiality and publishes named client case
+              studies, hospital logos, or clinical performance metrics only with explicit written
+              client permission. To request relevant experience summaries during a formal
+              consulting discussion, please contact our team.
+            </p>
+            <div className="mt-5">
+              <Link
+                href="/contact#consultation"
+                className="inline-flex items-center gap-2 rounded-lg bg-navy-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-navy-800"
+              >
+                Discuss Your Project <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

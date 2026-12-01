@@ -6,34 +6,21 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     APP_NAME: str = "AVP DigiCare Consulting Services"
     ENVIRONMENT: str = "development"
-    DEBUG: bool = True
+    DEBUG: bool = False
 
-    DATABASE_URL: str = "sqlite:///./avp_digicare_dev.db"
+    DATABASE_URL: str = "sqlite:///./avp_digicare_public.db"
 
-    JWT_SECRET_KEY: str = "dev-insecure-secret-change-in-production-at-least-32-chars"
-    JWT_ALGORITHM: str = "HS256"
-    ACCESS_TOKEN_EXPIRE_MINUTES: int = 120
-    FIELD_ENCRYPTION_KEY: str = ""
-
-    FRONTEND_URL: str = "http://localhost:3000"
-    ALLOWED_ORIGINS: str = "http://localhost:3000"
-
-    STORAGE_PROVIDER: str = "local"
-    LOCAL_UPLOAD_DIR: str = "./private_uploads"
-    SUPABASE_URL: str = ""
-    SUPABASE_SERVICE_KEY: str = ""
-    SUPABASE_MEDICAL_BUCKET: str = "medical-documents"
+    FRONTEND_URL: str = "https://manju1303.github.io/AVP-NABH"
+    ALLOWED_ORIGINS: str = "http://localhost:3000,https://manju1303.github.io"
 
     RESEND_API_KEY: str = ""
     EMAIL_FROM: str = "AVP DigiCare <noreply@avpdigicare.example>"
 
-    RAZORPAY_ENABLED: bool = False
-    RAZORPAY_KEY_ID: str = ""
-    RAZORPAY_KEY_SECRET: str = ""
-
-    SEED_DEMO_DATA: bool = True
-    ADMIN_SEED_EMAIL: str = "admin@avpdigicare.com"
-    ADMIN_SEED_PASSWORD: str = "Admin@AVP2026!"
+    # Configurable public contact details (leave phone/whatsapp empty until verified)
+    BUSINESS_EMAIL: str = "avpdigicare@gmail.com"
+    BUSINESS_PHONE: str = ""
+    WHATSAPP_NUMBER: str = ""
+    OFFICE_ADDRESS: str = "Kavindapadi, Bhavani Taluk, Erode District, Tamil Nadu, India"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

@@ -6,34 +6,37 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://manju1303.github.io/AVP-NABH";
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AVP DigiCare Consulting Services | Healthcare Consulting, NABH & Hospital Tech",
+    default: "AVP DigiCare Consulting Services | Healthcare Consulting, Empanelment & Technology",
     template: "%s | AVP DigiCare",
   },
   description:
-    "AVP DigiCare Consulting Services provides NABH accreditation advisory, hospital management consulting, insurance desk support, healthcare IT & HMS solutions, and specialist second opinions.",
+    "Your Complete Partner in Healthcare Excellence. Consulting, hospital empanelment, operational support, healthcare IT solutions, and specialist second-opinion coordination.",
   keywords: [
-    "AVP DigiCare",
-    "NABH accreditation consultant",
-    "hospital management consulting",
-    "healthcare IT solutions India",
-    "hospital software HMS",
-    "second opinion specialist network",
-    "Erode hospital consultant",
-    "Tamil Nadu NABH consultant",
+    "NABH Consultancy",
+    "NABH Accreditation Support",
+    "Hospital Empanelment Services",
+    "TPA Empanelment",
+    "Insurance Empanelment",
+    "Hospital Management Consulting",
+    "Hospital Support Services",
+    "Healthcare IT Solutions",
+    "Hospital Software Development",
+    "Healthcare Digital Marketing",
+    "Medical Second Opinion",
   ],
   openGraph: {
     type: "website",
     siteName: "AVP DigiCare Consulting Services",
-    title: "AVP DigiCare | Healthcare Excellence. Technology. Better Patient Care.",
+    title: "AVP DigiCare | Your Complete Partner in Healthcare Excellence.",
     description:
-      "Professional healthcare consulting, NABH accreditation guidance, hospital technology solutions and specialist medical expertise.",
+      "Consulting. Empanelment. Technology. Specialist Medical Support.",
     url: siteUrl,
   },
   ...(gscVerification ? { verification: { google: gscVerification } } : {}),
@@ -49,7 +52,7 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: "AVP DigiCare Consulting Services",
     description:
-      "Healthcare consulting, NABH accreditation advisory, hospital management, healthcare IT solutions, and specialist medical consultation platform.",
+      "Comprehensive healthcare consulting, hospital empanelment, hospital support, healthcare IT solutions, and specialist medical second-opinion coordination.",
     email: "avpdigicare@gmail.com",
     address: {
       "@type": "PostalAddress",
@@ -57,7 +60,6 @@ export default function RootLayout({
       addressRegion: "Tamil Nadu",
       addressCountry: "IN",
     },
-    areaServed: "Tamil Nadu & India",
   };
 
   return (

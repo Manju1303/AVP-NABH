@@ -1,13 +1,6 @@
-# Security, Privacy & Clinical Governance Controls
+# Privacy, Clinical Governance & Security Notes
 
-1. **Password Security:** Argon2 (`argon2-cffi`) password hashing for all user accounts.
-2. **Authentication & RBAC:** JWT Bearer authentication with role enforcement (`SUPER_ADMIN`, `BUSINESS_ADMIN`, `DOCTOR`, `PATIENT`, `CONTENT_EDITOR`).
-3. **Sensitive Data Protection:**
-   - Patient chief complaints, clinical questions, and doctor medical opinions are encrypted before storage via Fernet (`FIELD_ENCRYPTION_KEY`).
-   - Medical documents are stored in private buckets (`STORAGE_PROVIDER=supabase` or private local storage), validated by extension (`.pdf`, `.png`, `.jpg`, `.jpeg`, `.webp`), MIME type, and 10 MB size cap.
-   - Document downloads require authenticated ownership verification (patient owner, assigned verified specialist, or admin).
-4. **Rate Limiting & Audit Trails:** `slowapi` rate limits authentication and public lead/booking forms; security and clinical events are written to `audit_logs`.
-5. **NABH & Telemedicine Guardrails:**
-   - NABH assessments carry explicit preliminary self-assessment notices and never claim official NABH affiliation or guarantee accreditation.
-   - Doctors remain `PENDING` and hidden from public `/doctors` until an Admin verifies their medical registration.
-   - `authored_by_human_clinician=True` is enforced on medical opinions; AI is never presented as medical judgement.
+1. **No Exposed Credentials or Admin Interfaces:** No admin dashboards, login portals, or hardcoded passwords exist in the repository.
+2. **Genuine Business Representation:** No fabricated client metrics, awards, fake doctor profiles, or unverified phone numbers are published.
+3. **Consent-Backed Enquiries:** Enquiry submission requires explicit Privacy Policy consent and validates fields on both client and server.
+4. **Medical & Regulatory Boundaries:** AVP DigiCare does not present itself as a medical practitioner, does not offer emergency care, and never presents AI-generated text as a medical opinion.
